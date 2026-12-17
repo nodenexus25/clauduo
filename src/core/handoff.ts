@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { folderKey, handoffFile, switchboardRoot } from './paths';
+import { folderKey, handoffFile, clauduoRoot } from './paths';
 
 /**
  * "Open in New Window as <profile>": the current window leaves a short-lived
@@ -31,7 +31,7 @@ function write(entries: Entry[]): void {
     fs.rmSync(file, { force: true });
     return;
   }
-  fs.mkdirSync(switchboardRoot(), { recursive: true, mode: 0o700 });
+  fs.mkdirSync(clauduoRoot(), { recursive: true, mode: 0o700 });
   const tmp = path.join(path.dirname(file), `.handoff.${process.pid}.${Date.now()}.tmp`);
   fs.writeFileSync(tmp, JSON.stringify(entries), { mode: 0o600 });
   fs.renameSync(tmp, file);

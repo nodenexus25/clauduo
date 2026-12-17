@@ -1,6 +1,6 @@
-# Claude Switchboard user guide
+# Clauduo user guide
 
-This guide covers everything you can do with Claude Switchboard, in the order you will probably need it.
+This guide covers everything you can do with Clauduo, in the order you will probably need it.
 
 - [Concepts](#concepts)
 - [Install](#install)
@@ -21,7 +21,7 @@ This guide covers everything you can do with Claude Switchboard, in the order yo
 ## Concepts
 
 - **Account.** One Claude sign-in. Each account has a name, a colour and an icon.
-- **Default.** The account you already had before installing Switchboard: your normal `~/.claude` folder and login. Switchboard never changes or deletes it. You can rename it and change its colour and icon.
+- **Default.** The account you already had before installing Clauduo: your normal `~/.claude` folder and login. Clauduo never changes or deletes it. You can rename it and change its colour and icon.
 - **Window account.** Each VS Code window uses exactly one account. Different windows can use different accounts at the same time.
 - **Shared history.** Every account reads and writes the same conversation history, settings, `CLAUDE.md`, skills, agents, commands and plugins. Only the login and account-specific data are separate.
 
@@ -31,23 +31,23 @@ This guide covers everything you can do with Claude Switchboard, in the order yo
 2. Install it:
 
    ```sh
-   code --install-extension claude-switchboard-0.3.1.vsix
+   code --install-extension clauduo-0.3.1.vsix
    ```
 
-3. Reload any VS Code window that was already open, so Switchboard starts before Claude Code in it.
+3. Reload any VS Code window that was already open, so Clauduo starts before Claude Code in it.
 
 ## Where to find things
 
 | Place | What it shows | What clicking does |
 | --- | --- | --- |
 | **Status bar** (bottom left) | The window's account and a short form of its email, for example `💼 Work · alex@acme`, in its colour. It is highlighted with **· Sign in** when the account has no login yet. | Not signed in: opens the sign-in options. Signed in: opens the account switcher. Hover for full email, organisation, plan and quick links. |
-| **Activity bar → Claude Switchboard → Accounts** | A flat list: this window's account first, then the other accounts and **Add account**. Each row shows icon, name and short email, with **✓** (this window), **★** (default for new windows) or **!** (not signed in) at the end. A count on the activity-bar icon shows accounts waiting for a sign-in. | **Click** an account for all its actions. Hover buttons: **Sign in** (if needed), **Use in This Window**, **Open in New Window**, ☆ **Make Default for New Windows**, **Edit**. Right-click works too. |
-| **Command palette** | Every command starts with `Claude Switchboard:` | |
+| **Activity bar → Clauduo → Accounts** | A flat list: this window's account first, then the other accounts and **Add account**. Each row shows icon, name and short email, with **✓** (this window), **★** (default for new windows) or **!** (not signed in) at the end. A count on the activity-bar icon shows accounts waiting for a sign-in. | **Click** an account for all its actions. Hover buttons: **Sign in** (if needed), **Use in This Window**, **Open in New Window**, ☆ **Make Default for New Windows**, **Edit**. Right-click works too. |
+| **Command palette** | Every command starts with `Clauduo:` | |
 | **Keyboard** | `Cmd+Alt+Shift+C` (macOS) or `Ctrl+Alt+Shift+C` | Opens the account switcher. |
 
 ## Add an account
 
-1. Click **＋** in the Switchboard sidebar, or run **Claude Switchboard: Add Account…**.
+1. Click **＋** in the Clauduo sidebar, or run **Clauduo: Add Account…**.
 2. Follow the four steps: **name**, then **colour**, then **icon**, then how to sign in:
    - **Use it in this window and sign in.** Extensions restart in this window and Claude Code shows its own sign-in screen.
    - **Open a new window with it.** This window keeps its account; you sign in in the new window.
@@ -67,10 +67,10 @@ To sign in, do any one of these:
 
 - **Click the highlighted status bar item**, then choose **Sign in with the Claude Code panel**. Claude Code opens in this window and shows its sign-in screen for this account.
 - Click the **sign-in** button on the account's row in the sidebar.
-- Run **Claude Switchboard: Sign In…**.
+- Run **Clauduo: Sign In…**.
 - Choose **Sign in from a terminal** in any of the above. A terminal runs `claude` for that account; type `/login` if it does not ask by itself.
 
-The sign-in itself is Claude Code's own: Switchboard never sees your password or tokens. Once you have signed in, the status bar shows the account normally within a second or two. Each account stays signed in from then on, including after restarts.
+The sign-in itself is Claude Code's own: Clauduo never sees your password or tokens. Once you have signed in, the status bar shows the account normally within a second or two. Each account stays signed in from then on, including after restarts.
 
 ## Switch the account of a window
 
@@ -127,7 +127,7 @@ It's kept simple and small: one row per account, showing its **icon** in its col
 | **★** | The default for new windows |
 | **!**, name in the warning colour | Not signed in yet |
 
-When an account still needs a sign-in, the Switchboard icon in the activity bar shows a count, and a one-line hint appears above the list if it's this window's account. Hover a row for the full details, including its folder.
+When an account still needs a sign-in, the Clauduo icon in the activity bar shows a count, and a one-line hint appears above the list if it's this window's account. Hover a row for the full details, including its folder.
 
 The list is flat and nothing expands: **this window's account comes first**, then your other accounts and **Add account**. Hover a row for its full email, organisation and plan, folder rules and folder.
 
@@ -137,7 +137,7 @@ The view's title bar has **Add**, **Switch**, **Doctor** and **Refresh**. Its `�
 
 ## Folder rules and the new-window default
 
-Switchboard picks the account for a window in this order:
+Clauduo picks the account for a window in this order:
 
 1. An account you chose with **Open in New Window as…** for that window.
 2. An account you chose earlier in that window.
@@ -155,7 +155,7 @@ Integrated terminals opened in a window automatically use that window's account,
 For terminals outside VS Code, use **Copy Terminal Command**. It gives you, for example:
 
 ```sh
-env CLAUDE_CONFIG_DIR='/Users/you/.claude-switchboard/profiles/work' claude
+env CLAUDE_CONFIG_DIR='/Users/you/.clauduo/profiles/work' claude
 ```
 
 ## Delete an account
@@ -163,7 +163,7 @@ env CLAUDE_CONFIG_DIR='/Users/you/.claude-switchboard/profiles/work' claude
 Right-click the account and choose **Delete Account…**, or use **Edit Account → Delete account…**. Deleting:
 
 - signs that account out of Claude Code on this computer (its Keychain login is removed on macOS);
-- removes its folder `~/.claude-switchboard/profiles/<id>`;
+- removes its folder `~/.clauduo/profiles/<id>`;
 - **keeps every conversation**, because they live in the shared `~/.claude`;
 - removes its folder rules.
 
@@ -174,17 +174,17 @@ A window that was using the deleted account switches to Default.
 **Run Doctor** (the pulse icon in the sidebar) checks:
 
 - that this window really uses the account it shows;
-- that nothing overrides Switchboard, namely `CLAUDE_CONFIG_DIR` in the `claudeCode.environmentVariables` setting or in `~/.claude/settings.json`, or a `claudeCode.claudeProcessWrapper`;
+- that nothing overrides Clauduo, namely `CLAUDE_CONFIG_DIR` in the `claudeCode.environmentVariables` setting or in `~/.claude/settings.json`, or a `claudeCode.claudeProcessWrapper`;
 - that each account is signed in;
 - that each account's shared items still point at `~/.claude`;
 - that there are no leftover folders.
 
-It writes a report to the **Claude Switchboard** output panel and offers **Repair** for anything it can fix. It also runs silently a few seconds after each window starts and only speaks up when something needs fixing. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for what each message means.
+It writes a report to the **Clauduo** output panel and offers **Repair** for anything it can fix. It also runs silently a few seconds after each window starts and only speaks up when something needs fixing. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for what each message means.
 
 ## Remove everything and uninstall
 
-- **Remove All Switchboard Data…** (in the sidebar's `…` menu) shows exactly what will be removed, then signs out every extra account and deletes `~/.claude-switchboard`. Your Default account, `~/.claude`, `~/.claude.json` and all conversations stay. Afterwards it offers to uninstall the extension too.
-- **Uninstalling** the extension does the same clean-up automatically when VS Code finishes the uninstall. Claude Code is then exactly as it was before Switchboard.
+- **Remove All Clauduo Data…** (in the sidebar's `…` menu) shows exactly what will be removed, then signs out every extra account and deletes `~/.clauduo`. Your Default account, `~/.claude`, `~/.claude.json` and all conversations stay. Afterwards it offers to uninstall the extension too.
+- **Uninstalling** the extension does the same clean-up automatically when VS Code finishes the uninstall. Claude Code is then exactly as it was before Clauduo.
 
 ## Settings
 
@@ -192,9 +192,9 @@ All settings are user-level (a workspace can't change them).
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `claudeSwitchboard.confirmBeforeSwitch` | `true` | Ask before restarting extensions to switch a window's account. |
-| `claudeSwitchboard.statusBar.email` | `short` | How the email appears next to the account name: `short` (`alex@acme`), `full` (`alex@acme.dev`), or `hidden` (name only, handy when you share your screen). |
-| `claudeSwitchboard.statusBar.colorize` | `true` | Tint the status bar name with the account colour. |
+| `clauduo.confirmBeforeSwitch` | `true` | Ask before restarting extensions to switch a window's account. |
+| `clauduo.statusBar.email` | `short` | How the email appears next to the account name: `short` (`alex@acme`), `full` (`alex@acme.dev`), or `hidden` (name only, handy when you share your screen). |
+| `clauduo.statusBar.colorize` | `true` | Tint the status bar name with the account colour. |
 
 ## Commands and shortcuts
 
@@ -213,4 +213,4 @@ All settings are user-level (a workspace can't change them).
 | Reveal Account Folder | |
 | Delete Account… | |
 | Run Doctor | |
-| Remove All Switchboard Data… | |
+| Remove All Clauduo Data… | |

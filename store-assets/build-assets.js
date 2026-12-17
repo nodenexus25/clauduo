@@ -1,4 +1,4 @@
-// Regenerate every Claude Switchboard brand image: Marketplace screenshots,
+// Regenerate every Clauduo brand image: Marketplace screenshots,
 // promo/social tiles and the extension icon.
 //   cd store-assets && npm install && npm run build
 // Edit the text/data HERE, never the generated SVG/PNG. Pure SVG -> PNG via sharp.
@@ -245,7 +245,7 @@ function headline(x, y, a, b, o = {}) {
   return T(x, y, a, { size, weight: 800, fill: C.ink, anchor, ls: -0.8 }) + (b ? T(x, y + size * 1.15, b, { size, weight: 800, fill: 'url(#sig)', anchor, ls: -0.8 }) : '');
 }
 function brandTag(x, y) {
-  return logo(x, y - 26, 34) + T(x + 46, y - 3, 'Claude Switchboard', { size: 19, weight: 700, fill: C.ink });
+  return logo(x, y - 26, 34) + T(x + 46, y - 3, 'Clauduo', { size: 19, weight: 700, fill: C.ink });
 }
 
 function render(name, w, h, inner, { flatten = true } = {}) {
@@ -307,7 +307,7 @@ function ss2() {
   s += T(tx + 26, ty + 128, 'Acme · Team', { size: 19, fill: C.sub });
   s += T(tx + 26, ty + 166, 'Config:', { size: 16, fill: C.faint });
   s += `<rect x="${tx + 92}" y="${ty + 147}" width="${tW - 118}" height="28" rx="5" fill="${C.code}" stroke="${C.line}"/>`;
-  s += T(tx + 102, ty + 167, '~/.claude-switchboard/profiles/work', { size: 13.5, mono: true, fill: C.sub });
+  s += T(tx + 102, ty + 167, '~/.clauduo/profiles/work', { size: 13.5, mono: true, fill: C.sub });
   s += `<line x1="${tx + 20}" y1="${ty + 196}" x2="${tx + tW - 20}" y2="${ty + 196}" stroke="${C.line}"/>`;
   let lx = tx + 26;
   [['swap', 'Switch'], ['edit', 'Edit'], ['plus', 'Add'], ['pulse', 'Doctor']].forEach(([g, l]) => {
@@ -347,7 +347,7 @@ function star(cx, cy, r, fill, stroke) {
 }
 // The Accounts sidebar (matches src/ui/treeView.ts): flat rows, this window's account first.
 function accountsSidebar(x, y, w, h) {
-  let s = T(x + 18, y + 26, 'CLAUDE SWITCHBOARD', { size: 12, weight: 700, fill: C.sub, ls: 0.8 });
+  let s = T(x + 18, y + 26, 'CLAUDUO', { size: 12, weight: 700, fill: C.sub, ls: 0.8 });
   s += `<rect x="${x}" y="${y + 40}" width="${w}" height="30" fill="${C.card}"/>`;
   s += T(x + 14, y + 60, '⌄', { size: 14, fill: C.sub });
   s += T(x + 30, y + 61, 'ACCOUNTS', { size: 12.5, weight: 700, fill: C.ink, ls: 0.6 });
@@ -474,7 +474,7 @@ function ss5() {
     { g: 'folder', label: 'Folder rules', desc: '1 folder(s)' },
     { sep: true },
     { g: 'copy', label: 'Copy terminal command' },
-    { g: 'folder', label: 'Reveal account folder', desc: '~/.claude-switchboard/profiles/work' },
+    { g: 'folder', label: 'Reveal account folder', desc: '~/.clauduo/profiles/work' },
     { g: 'trash', c: C.red, label: 'Delete account…' },
     { sep: true },
     { g: 'check', c: C.teal, label: 'Done' },
@@ -562,7 +562,7 @@ function promo(name, W, H) {
   const scale = H / 560;
   const lx = Math.round(80 * scale);
   s += logo(lx, Math.round(70 * scale), Math.round(96 * scale));
-  s += T(lx + Math.round(116 * scale), Math.round(132 * scale), 'Claude Switchboard', { size: Math.round(40 * scale), weight: 800, ls: -0.6 });
+  s += T(lx + Math.round(116 * scale), Math.round(132 * scale), 'Clauduo', { size: Math.round(40 * scale), weight: 800, ls: -0.6 });
   s += T(lx, Math.round(250 * scale), 'Every window,', { size: Math.round(54 * scale), weight: 800, ls: -1 });
   s += T(lx, Math.round(314 * scale), 'its own Claude.', { size: Math.round(54 * scale), weight: 800, fill: 'url(#sig)', ls: -1 });
   s += T(lx, Math.round(366 * scale), 'Run your Claude Code accounts side by side —', { size: Math.round(21 * scale), fill: C.sub });

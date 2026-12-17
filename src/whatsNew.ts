@@ -31,7 +31,7 @@ export const WHATS_NEW: Record<string, { title: string; items: string[] }> = {
       'One Claude Code account per VS Code window, with a shared conversation history.',
       'Status bar indicator, Accounts sidebar, command palette and ⌘⌥⇧C / Ctrl+Alt+Shift+C.',
       'Open in New Window as…, folder rules, terminals that follow the window, and Doctor.',
-      'Uninstalling removes everything Switchboard created.',
+      'Uninstalling removes everything Clauduo created.',
     ],
   },
 };

@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="docs/img/icon-256.png" width="112" alt="Claude Switchboard logo">
+  <img src="docs/img/icon-256.png" width="112" alt="Clauduo logo">
 </p>
 
-<h1 align="center">Claude Switchboard</h1>
+<h1 align="center">Clauduo</h1>
 
 <p align="center"><b>Multiple Claude Code accounts in VS Code. Every window, its own Claude.</b><br>
 Switch between work and personal Claude Code accounts without logging out, or run them side by side: one account per window, one shared conversation history.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=hanifmianjee.claude-switchboard">VS Code Marketplace</a> ·
-  <a href="https://open-vsx.org/extension/hanifmianjee/claude-switchboard">Open VSX</a> ·
-  <a href="https://hanif-mianjee.github.io/claude-switchboard/">Website</a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo">VS Code Marketplace</a> ·
+  <a href="https://open-vsx.org/extension/your-publisher-id/clauduo">Open VSX</a> ·
+  <a href="https://your-github-username.github.io/clauduo/">Website</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
-  <a href="https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html">Multiple accounts guide</a>
+  <a href="https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html">Multiple accounts guide</a>
 </p>
 
 ![Two VS Code windows using two Claude accounts at the same time](docs/img/screenshot-1-two-windows.png)
@@ -31,11 +31,11 @@ Claude Code keeps **one login per computer**. If you have a personal Pro or Max 
 
 The usual workaround, a `CLAUDE_CONFIG_DIR` alias per account, only works in the terminal. The **Claude Code panel in VS Code ignores it**, because the panel starts from the VS Code window, not your shell. And separate config folders mean separate chat histories.
 
-Claude Switchboard fixes both. It gives **each VS Code window its own Claude Code account** and keeps **one shared conversation history** across all of them.
+Clauduo fixes both. It gives **each VS Code window its own Claude Code account** and keeps **one shared conversation history** across all of them.
 
 ## Quick start
 
-1. Install from the Marketplace or Open VSX, or run `code --install-extension claude-switchboard-0.3.1.vsix` with a file from [Releases](https://github.com/hanif-mianjee/claude-switchboard/releases).
+1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-0.3.1.vsix` with a file from [Releases](https://github.com/your-github-username/clauduo/releases).
 2. A welcome page opens. Click **Add account…** and pick a name, colour and icon.
 3. Choose **Use it in this window and sign in**. Claude Code shows its own sign-in screen.
 4. Open another window on your other account with **Open in New Window as…**. Both run side by side.
@@ -63,15 +63,15 @@ Your existing setup appears as **Default**. It is never changed.
 
 ![Shared history, separate logins](docs/img/screenshot-6-how-it-works.png)
 
-1. Claude Code reads its configuration folder from `CLAUDE_CONFIG_DIR`. Each VS Code window runs its own extension host, so Switchboard sets that variable **for that window only**, before Claude Code starts. No setting is written.
-2. Claude Code itself keeps a **separate login for each folder**: on macOS, a Keychain item named after the folder. Switchboard never touches credentials.
-3. Each extra account's folder (`~/.claude-switchboard/profiles/<id>`) **links** conversations, settings, `CLAUDE.md`, skills, agents, commands and plugins back to `~/.claude`. Only the login and account-specific data stay separate.
+1. Claude Code reads its configuration folder from `CLAUDE_CONFIG_DIR`. Each VS Code window runs its own extension host, so Clauduo sets that variable **for that window only**, before Claude Code starts. No setting is written.
+2. Claude Code itself keeps a **separate login for each folder**: on macOS, a Keychain item named after the folder. Clauduo never touches credentials.
+3. Each extra account's folder (`~/.clauduo/profiles/<id>`) **links** conversations, settings, `CLAUDE.md`, skills, agents, commands and plugins back to `~/.claude`. Only the login and account-specific data stay separate.
 
 Switching a window restarts its extensions for about a second. Open editors stay, and Claude Code offers to continue an interrupted reply. Details: [How it works](docs/HOW_IT_WORKS.md).
 
 ## Built to be trusted
 
-| Known problem with account switchers | Claude Switchboard |
+| Known problem with account switchers | Clauduo |
 | --- | --- |
 | Swapping credential files doesn't switch the macOS Keychain login | Never swaps anything; Claude Code keeps one login per folder by design |
 | Each account sees only its own chat history | Conversations are shared by every account |
@@ -85,19 +85,19 @@ Switching a window restarts its extensions for about a second. Open editors stay
 ## FAQ
 
 **How do I use two Claude Code accounts at the same time in VS Code?**
-Install Switchboard, add your second account and sign in once. Then use **Open in New Window as…**. Each window runs Claude Code with its own account.
+Install Clauduo, add your second account and sign in once. Then use **Open in New Window as…**. Each window runs Claude Code with its own account.
 
 **How do I switch Claude Code accounts without logging out?**
 Click the account in the status bar, or press `⌘⌥⇧C` / `Ctrl+Alt+Shift+C`, and pick another. Every account stays signed in; only that window's extensions restart for a second.
 
 **Why doesn't `CLAUDE_CONFIG_DIR` work with the Claude Code VS Code extension?**
-The panel inherits the VS Code window's environment, not your terminal's, and the `claudeCode.environmentVariables` setting applies to every window. Switchboard sets `CLAUDE_CONFIG_DIR` per window, before Claude Code starts. See [the guide](https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html).
+The panel inherits the VS Code window's environment, not your terminal's, and the `claudeCode.environmentVariables` setting applies to every window. Clauduo sets `CLAUDE_CONFIG_DIR` per window, before Claude Code starts. See [the guide](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html).
 
 **Will I lose my conversations when I switch?**
 No. All accounts share `~/.claude/projects`, so every chat shows up in every account and can be resumed from any of them.
 
 **Does it read or store my Claude tokens?**
-Never. Claude Code keeps each account's login itself (on macOS, a separate Keychain entry per account). Switchboard only checks whether a login exists.
+Never. Claude Code keeps each account's login itself (on macOS, a separate Keychain entry per account). Clauduo only checks whether a login exists.
 
 **Does it work in Cursor, VSCodium or Windsurf?**
 Yes, from Open VSX, as long as the Claude Code extension is installed in the same editor.
@@ -108,8 +108,7 @@ Yes, from Open VSX, as long as the Claude Code extension is installed in the sam
 - [How it works](docs/HOW_IT_WORKS.md): design, files and the facts it relies on
 - [Troubleshooting](docs/TROUBLESHOOTING.md): Doctor messages and common questions
 - [Development](docs/DEVELOPMENT.md): build, test, contribute
-- [Multiple Claude Code accounts: the guide](https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html): CLI aliases vs separate users vs Switchboard
-- [Marketing](docs/MARKETING.md): where to share it and ready-made posts
+- [Multiple Claude Code accounts: the guide](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html): CLI aliases vs separate users vs Clauduo
 - [Publishing](PUBLISHING.md): versioning with bump2version, and Marketplace / Open VSX / GitHub releases
 - [Changelog](CHANGELOG.md)
 
@@ -121,4 +120,8 @@ Yes, from Open VSX, as long as the Claude Code extension is installed in the sam
 
 ## License
 
-[MIT](LICENSE) © Hanif Mianjee.
+[MIT](LICENSE) © Yuvraj Singh Rawal.
+
+## Credits
+
+Clauduo is built on [Claude Switchboard](https://github.com/hanif-mianjee/claude-switchboard) by Hanif Mianjee (MIT). Thank you, Hanif.

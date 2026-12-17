@@ -1,6 +1,6 @@
 # Publishing Guide
 
-This guide covers everything needed to build, version and publish **Claude Switchboard**:
+This guide covers everything needed to build, version and publish **Clauduo**:
 
 - the **Visual Studio Marketplace** (VS Code);
 - **Open VSX** (Cursor, VSCodium, Windsurf, Gitpod);
@@ -9,10 +9,10 @@ This guide covers everything needed to build, version and publish **Claude Switc
 
 Copy and paste the values below into each place.
 
-Repo: <https://github.com/hanif-mianjee/claude-switchboard>
-Website: <https://hanif-mianjee.github.io/claude-switchboard/>
-Marketplace (after the first publish): <https://marketplace.visualstudio.com/items?itemName=hanifmianjee.claude-switchboard>
-Open VSX (after the first publish): <https://open-vsx.org/extension/hanifmianjee/claude-switchboard>
+Repo: <https://github.com/your-github-username/clauduo>
+Website: <https://your-github-username.github.io/clauduo/>
+Marketplace (after the first publish): <https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo>
+Open VSX (after the first publish): <https://open-vsx.org/extension/your-publisher-id/clauduo>
 
 ---
 
@@ -41,7 +41,7 @@ Open VSX (after the first publish): <https://open-vsx.org/extension/hanifmianjee
 - [ ] Manual end-to-end checklist in `docs/DEVELOPMENT.md` done on macOS, plus Windows/Linux if possible.
 - [ ] Version bumped with `npm run bump -- <part>` ([below](#versioning-with-bump2version)), with a `CHANGELOG.md` section and, for minor/major releases, a `WHATS_NEW` entry in `src/whatsNew.ts`.
 - [ ] Images regenerated if any UI or copy changed: `npm run assets`.
-- [ ] `npm run package` produces `claude-switchboard-0.3.1.vsix`, and `npx vsce ls` lists only `out/src`, `media`, `resources`, docs and the license.
+- [ ] `npm run package` produces `clauduo-0.3.1.vsix`, and `npx vsce ls` lists only `out/src`, `media`, `resources`, docs and the license.
 - [ ] The VSIX was installed locally and its welcome page opened (fresh profile: `code --profile Test --install-extension …`).
 - [ ] The website is live on GitHub Pages and `privacy.html` and `multiple-claude-code-accounts.html` load.
 - [ ] The site is submitted to Google Search Console and Bing Webmaster Tools with `sitemap.xml` (see [SEO](#seo--discoverability)).
@@ -62,18 +62,18 @@ npm install -g ovsx               # optional; scripts use npx otherwise
 ### Visual Studio Marketplace publisher
 
 1. Sign in at <https://marketplace.visualstudio.com/manage> with a Microsoft account.
-2. **Create publisher**, with ID `hanifmianjee` (must match `"publisher"` in `package.json`) and display name **Hanif Mianjee**.
+2. **Create publisher**, with ID `your-publisher-id` (must match `"publisher"` in `package.json`) and display name **Yuvraj Singh Rawal**.
 3. Create a **Personal Access Token** in Azure DevOps (<https://dev.azure.com> → User settings → Personal access tokens):
    - **Organization:** *All accessible organizations*
    - **Scopes:** *Custom defined → Marketplace → **Manage***
    - **Expiry:** up to 1 year (put a reminder in your calendar)
-4. Run `npx vsce login hanifmianjee` and paste the token. It is stored in your OS keychain, not in the repo.
+4. Run `npx vsce login your-publisher-id` and paste the token. It is stored in your OS keychain, not in the repo.
 
 ### Open VSX publisher
 
 1. Sign in at <https://open-vsx.org> with GitHub, and sign the **Eclipse Publisher Agreement** (profile → *Publisher Agreement*).
 2. Create an access token (profile → *Access Tokens*).
-3. Create the namespace once: `npx ovsx create-namespace hanifmianjee -p <token>`.
+3. Create the namespace once: `npx ovsx create-namespace your-publisher-id -p <token>`.
 4. Keep the token in your password manager; pass it with `-p` or the `OVSX_PAT` environment variable. Never commit it.
 
 ---
@@ -87,7 +87,7 @@ The version lives in `.bumpversion.cfg`, which lists every file that shows it:
 | `package.json` | `"version"`. The extension reads it at runtime for the welcome page and "what's new". |
 | `package-lock.json` | Re-synced by the bump script with `npm install --package-lock-only` |
 | `docs/index.html` | The visible `v0.0.0` badge and the JSON-LD `softwareVersion` |
-| `README.md`, `docs/USER_GUIDE.md`, `PUBLISHING.md` | The `claude-switchboard-<version>.vsix` file name in install commands |
+| `README.md`, `docs/USER_GUIDE.md`, `PUBLISHING.md` | The `clauduo-<version>.vsix` file name in install commands |
 | `store-assets/build-assets.js` | The images show no version number, so it needs no entry |
 
 Bump with **one command**. It refuses to run with uncommitted changes, and it creates the release commit and the `vX.Y.Z` tag:
@@ -118,7 +118,7 @@ Plain `bump2version <part>` also works. It changes the files but doesn't commit 
 npm ci                  # clean install of dev tools
 npm test                # compile + 22 unit tests
 npm run assets          # (only if images changed) regenerate store-assets/ → media/ and docs/img/
-npm run package         # → claude-switchboard-0.3.1.vsix
+npm run package         # → clauduo-0.3.1.vsix
 npx vsce ls --no-dependencies   # check exactly what ships
 ```
 
@@ -127,9 +127,9 @@ The VSIX contains compiled JS, `media/` (icon and logo), `resources/` (activity 
 Install the package locally:
 
 ```sh
-code --install-extension claude-switchboard-0.3.1.vsix
-cursor --install-extension claude-switchboard-0.3.1.vsix     # Cursor
-codium --install-extension claude-switchboard-0.3.1.vsix     # VSCodium
+code --install-extension clauduo-0.3.1.vsix
+cursor --install-extension clauduo-0.3.1.vsix     # Cursor
+codium --install-extension clauduo-0.3.1.vsix     # VSCodium
 ```
 
 The `.vsix` file is git-ignored. Attach it to the GitHub Release instead.
@@ -149,7 +149,7 @@ This runs `vsce publish`, which builds and uploads in one step. Alternatively, u
 - Categories, keywords and Q&A come from `package.json`. The Marketplace allows at most 30 keywords.
 - Verification takes a few minutes. Updates reach users automatically within about a day.
 
-**Optional:** verify the publisher's domain in the Marketplace management page, using GitHub Pages (`hanif-mianjee.github.io`), to get the blue check.
+**Optional:** verify the publisher's domain in the Marketplace management page, using GitHub Pages (`your-github-username.github.io`), to get the blue check.
 
 ---
 
@@ -162,7 +162,7 @@ npm run package
 OVSX_PAT=<token> npm run publish:ovsx
 ```
 
-Open VSX shows the same README, icon and changelog. A new extension may need a namespace-ownership claim: open an issue at <https://github.com/EclipseFdn/open-vsx.org> to get the verified badge for the `hanifmianjee` namespace.
+Open VSX shows the same README, icon and changelog. A new extension may need a namespace-ownership claim: open an issue at <https://github.com/EclipseFdn/open-vsx.org> to get the verified badge for the `your-publisher-id` namespace.
 
 ---
 
@@ -171,8 +171,8 @@ Open VSX shows the same README, icon and changelog. A new extension may need a n
 ```sh
 V=$(node -p "require('./package.json').version")
 git push origin main --follow-tags
-gh release create "v$V" "claude-switchboard-$V.vsix" \
-  --title "Claude Switchboard v$V" \
+gh release create "v$V" "clauduo-$V.vsix" \
+  --title "Clauduo v$V" \
   --notes-file <(sed -n "/^## $V/,/^## /p" CHANGELOG.md | sed '$d')
 ```
 
@@ -184,7 +184,7 @@ Paste the matching [release notes](#release-notes) if you prefer hand-written on
 
 - The site lives in `docs/`: `index.html` (marketing), `privacy.html`, and `img/` (generated by `npm run assets`).
 - **Enable once:** repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**.
-- URL: <https://hanif-mianjee.github.io/claude-switchboard/>. Markdown files in `docs/` are also rendered by Jekyll, but the site links to them on GitHub instead.
+- URL: <https://your-github-username.github.io/clauduo/>. Markdown files in `docs/` are also rendered by Jekyll, but the site links to them on GitHub instead.
 - The version badge and JSON-LD are updated by bump2version. Push `main` to publish.
 - Set the repo's **social preview** (Settings → General) to `docs/img/og-1280x640.png`.
 - Repo **About**: description = the short description below; website = the Pages URL; topics = the GitHub topics below.
@@ -196,7 +196,7 @@ Paste the matching [release notes](#release-notes) if you prefer hand-written on
 ### Display name (Marketplace `displayName`; ~50 characters shown)
 
 ```text
-Claude Switchboard: Multiple Claude Code Accounts
+Clauduo: Multiple Claude Code Accounts
 ```
 
 ### Short description (`description`; the first ~120 characters show in search results)
@@ -239,12 +239,12 @@ The Marketplace and Open VSX listing is `README.md`. Keep its first screen benef
 
 ### Q&A / support
 
-Q&A link: GitHub issues, <https://github.com/hanif-mianjee/claude-switchboard/issues> (set in `package.json → qna`).
+Q&A link: GitHub issues, <https://github.com/your-github-username/clauduo/issues> (set in `package.json → qna`).
 
 ### Privacy statement (for listings and forms that ask)
 
 ```text
-Claude Switchboard collects no data and makes no network requests. It has no telemetry and no runtime dependencies. It never reads, copies or transmits Claude Code credentials: Claude Code itself creates and stores each account's login. The extension only writes files under ~/.claude-switchboard and creates links to ~/.claude on your computer. Privacy policy: https://hanif-mianjee.github.io/claude-switchboard/privacy.html
+Clauduo collects no data and makes no network requests. It has no telemetry and no runtime dependencies. It never reads, copies or transmits Claude Code credentials: Claude Code itself creates and stores each account's login. The extension only writes files under ~/.clauduo and creates links to ~/.claude on your computer. Privacy policy: https://your-github-username.github.io/clauduo/privacy.html
 ```
 
 ---
@@ -257,7 +257,7 @@ Generate everything with `npm run assets`. Edit text and layout in `store-assets
 | --- | --- | --- |
 | Extension icon 128×128 PNG | `media/icon.png` | Marketplace, Open VSX, VS Code Extensions view |
 | Logo SVG (master) | `media/logo.svg` | Welcome page, website favicon, source of every icon |
-| Activity bar icon (monochrome SVG) | `resources/switchboard.svg` | VS Code activity bar |
+| Activity bar icon (monochrome SVG) | `resources/clauduo.svg` | VS Code activity bar |
 | Icon 256×256 | `docs/img/icon-256.png` | Website, social |
 | Screenshots 1280×800 | `docs/img/screenshot-1-two-windows.png` … `screenshot-6-how-it-works.png` | README (store listing), website |
 | Marquee 1400×560 | `docs/img/promo-marquee-1400x560.png` | Website, announcements |
@@ -275,7 +275,7 @@ All screenshots use made-up data (`alex@personal.dev`, `alex@acme.dev`, "Acme").
 - The README, website footer, welcome page and promo images carry "Unofficial: not affiliated with or endorsed by Anthropic."
 - Never use Anthropic's logo, the Claude starburst or Anthropic's brand colours. Our brand is the amber/violet switch.
 
-**Risk to decide before the first public publish:** store reviewers and trademark owners generally accept a product named *for* another product (`Switchboard for Claude Code`) more readily than one *starting with* the trademark (`Claude Switchboard`). If the Marketplace, Open VSX or Anthropic objects, rename the display name to **"Switchboard for Claude Code"**. The extension ID `hanifmianjee.claude-switchboard` can stay, since IDs can't change after publishing anyway.
+**Risk to decide before the first public publish:** store reviewers and trademark owners generally accept a product named *for* another product (`Clauduo for Claude Code`) more readily than one *starting with* the trademark (`Clauduo`). If the Marketplace, Open VSX or Anthropic objects, rename the display name to **"Clauduo for Claude Code"**. The extension ID `your-publisher-id.clauduo` can stay, since IDs can't change after publishing anyway.
 
 ---
 
@@ -307,14 +307,14 @@ All screenshots use made-up data (`alex@personal.dev`, `alex@acme.dev`, "Acme").
 • One Claude Code account per VS Code window, with one shared conversation history
 • Status bar indicator, Accounts sidebar, command palette and ⌘⌥⇧C / Ctrl+Alt+Shift+C
 • Open in New Window as…, folder rules, terminals that follow the window
-• Doctor with one-click repairs; uninstalling removes everything Switchboard created
+• Doctor with one-click repairs; uninstalling removes everything Clauduo created
 ```
 
 ---
 
 ## Announcement copy
 
-See **[docs/MARKETING.md](docs/MARKETING.md)**. It has positioning, where to market (with each community's rules), a launch plan, and ready-to-paste posts for LinkedIn, X, Bluesky/Threads/Mastodon, Reddit, Show HN, Product Hunt, dev.to, GitHub issues and newsletters.
+To be written for Clauduo. When announcing, say it is built on Claude Switchboard by Hanif Mianjee.
 
 ---
 
@@ -328,17 +328,17 @@ Keyword research (December 2026): people search for **"Claude Code multiple acco
 | --- | --- | --- |
 | Marketplace and the VS Code Extensions view | `displayName`, `description`, `keywords`, then installs and ratings | The name contains "Multiple Claude Code Accounts". The description opens with "Use multiple Claude Code accounts in VS Code…". 26 keywords. |
 | Open VSX | Same fields | Same |
-| Google: website | Title, meta description, h1, content, structured data, sitemap | Title "Multiple Claude Code Accounts in VS Code · Claude Switchboard". The h1 opens with the same phrase. SoftwareApplication and FAQPage structured data (12 Q&As). `sitemap.xml` and `robots.txt`. |
-| Google: how-to searches | A guide page that answers the question | `docs/multiple-claude-code-accounts.html` compares CLI aliases, separate users and Switchboard, with TechArticle and FAQPage structured data. Cross-post it to dev.to with this page as the canonical URL. |
+| Google: website | Title, meta description, h1, content, structured data, sitemap | Title "Multiple Claude Code Accounts in VS Code · Clauduo". The h1 opens with the same phrase. SoftwareApplication and FAQPage structured data (12 Q&As). `sitemap.xml` and `robots.txt`. |
+| Google: how-to searches | A guide page that answers the question | `docs/multiple-claude-code-accounts.html` compares CLI aliases, separate users and Clauduo, with TechArticle and FAQPage structured data. Cross-post it to dev.to with this page as the canonical URL. |
 | GitHub search and Google: repo | Repo name, description, topics, README | Description and topics above. The README opens with the problem statement and a question-style FAQ. |
 | AI assistants | Clear, crawlable summaries | `docs/llms.txt` |
 
 **After the site goes live:**
 
-1. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://hanif-mianjee.github.io/claude-switchboard/sitemap.xml`.
+1. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://your-github-username.github.io/clauduo/sitemap.xml`.
 2. Do the same in Bing Webmaster Tools. ChatGPT search and Copilot use Bing's index.
 3. Check the FAQ structured data with Google's Rich Results Test.
-4. Get backlinks: the Marketplace listing, Open VSX, the GitHub repo, awesome lists and dev.to (see MARKETING.md).
+4. Get backlinks: the Marketplace listing, Open VSX, the GitHub repo, awesome lists and dev.to.
 
 **Rules:**
 

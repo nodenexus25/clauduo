@@ -6,7 +6,7 @@ import { linkProfile } from './core/linker';
 import { DEFAULT_PROFILE_ID, folderKey, homeDir } from './core/paths';
 import { createProfile, deleteProfile, describeRevert, revertAll } from './core/profiles';
 import { COLORS, ICONS, updateRegistry } from './core/registry';
-import { CLAUDE_EXTENSION_ID, Profile, SwitchboardState } from './state';
+import { CLAUDE_EXTENSION_ID, Profile, ClauduoState } from './state';
 import { runDoctor } from './ui/doctor';
 import { Node } from './ui/treeView';
 
@@ -16,7 +16,7 @@ type Action = vscode.QuickPickItem & { run?: () => unknown };
 /** Claude Code commands that open its panel, which shows the sign-in screen when needed. Tried in order. */
 const CLAUDE_OPEN_COMMANDS = ['claude-vscode.editor.openLast', 'claude-vscode.sidebar.open', 'claude-vscode.editor.open'];
 
-export function registerCommands(ctx: vscode.ExtensionContext, state: SwitchboardState, out: vscode.OutputChannel): void {
+export function registerCommands(ctx: vscode.ExtensionContext, state: ClauduoState, out: vscode.OutputChannel): void {
   const reg = (id: string, fn: (arg?: any) => unknown) =>
     ctx.subscriptions.push(
       vscode.commands.registerCommand(id, async (arg?: any) => {
@@ -24,7 +24,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
           await fn(arg);
         } catch (e: any) {
           out.appendLine(`Error in ${id}: ${e?.stack ?? e}`);
-          void vscode.window.showErrorMessage(`Claude Switchboard: ${e?.message ?? e}`);
+          void vscode.window.showErrorMessage(`Clauduo: ${e?.message ?? e}`);
         }
       }),
     );
@@ -71,7 +71,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
       void vscode.window.showInformationMessage(`This window already uses "${p.name}".`);
       return;
     }
-    if (opts.confirm !== false && vscode.workspace.getConfiguration('claudeSwitchboard').get<boolean>('confirmBeforeSwitch', true)) {
+    if (opts.confirm !== false && vscode.workspace.getConfiguration('clauduo').get<boolean>('confirmBeforeSwitch', true)) {
       const choice = await vscode.window.showInformationMessage(
         `Use "${p.name}" in this window?`,
         {
@@ -141,7 +141,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
     if (here) {
       items.push(
         { label: '', kind: vscode.QuickPickItemKind.Separator },
-        { label: '$(arrow-swap) Use another account…', run: () => vscode.commands.executeCommand('claudeSwitchboard.switch') },
+        { label: '$(arrow-swap) Use another account…', run: () => vscode.commands.executeCommand('clauduo.switch') },
         { label: '$(edit) Edit this account…', run: () => editFlow(p) },
       );
     }
@@ -336,7 +336,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
       { label: `$(${p.icon}) Change icon…`, run: async () => { const i = await askIcon(p.icon, p.color, `Icon for "${p.name}"`); if (i) saveProfile(p, { icon: i }); } },
       { label: '', kind: vscode.QuickPickItemKind.Separator },
       { label: '$(terminal) Sign in from terminal', run: () => signInTerminal(p) },
-      { label: '$(copy) Copy terminal command', run: () => vscode.commands.executeCommand('claudeSwitchboard.copyCliCommand', p.id) },
+      { label: '$(copy) Copy terminal command', run: () => vscode.commands.executeCommand('clauduo.copyCliCommand', p.id) },
       { label: '$(folder-opened) Reveal account folder', run: () => vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(p.displayDir)) },
       ...(!p.isDefault ? [{ label: '', kind: vscode.QuickPickItemKind.Separator }, { label: '$(trash) Delete account…', run: () => deleteFlow(p) }] : []),
     ];
@@ -377,7 +377,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
         },
         { label: '$(folder) Folder rules', description: rules ? `${rules} folder(s)` : 'none', run: () => folderRulesFlow(cur) },
         { label: '', kind: vscode.QuickPickItemKind.Separator },
-        { label: '$(copy) Copy terminal command', run: () => vscode.commands.executeCommand('claudeSwitchboard.copyCliCommand', cur.id) },
+        { label: '$(copy) Copy terminal command', run: () => vscode.commands.executeCommand('clauduo.copyCliCommand', cur.id) },
         { label: '$(folder-opened) Reveal account folder', description: tildify(cur.displayDir), run: () => vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(cur.displayDir)) },
       ];
       if (!cur.isDefault) {
@@ -400,14 +400,14 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
 
   // ===== commands =====
 
-  reg('claudeSwitchboard.switch', async () => {
+  reg('clauduo.switch', async () => {
     const items: Action[] = state.profiles().map((p) => ({ ...profileItem(state, p), run: () => useInThisWindow(p) }));
     items.push(
       { label: '', kind: vscode.QuickPickItemKind.Separator },
-      { label: '$(add) Add account…', run: () => vscode.commands.executeCommand('claudeSwitchboard.add') },
+      { label: '$(add) Add account…', run: () => vscode.commands.executeCommand('clauduo.add') },
       ...(state.active ? [{ label: '$(edit) Edit this account…', run: () => editFlow(state.active!) }] : []),
-      { label: '$(empty-window) Open in new window as…', run: () => vscode.commands.executeCommand('claudeSwitchboard.openFolderAs') },
-      { label: '$(pulse) Run Doctor', run: () => vscode.commands.executeCommand('claudeSwitchboard.doctor') },
+      { label: '$(empty-window) Open in new window as…', run: () => vscode.commands.executeCommand('clauduo.openFolderAs') },
+      { label: '$(pulse) Run Doctor', run: () => vscode.commands.executeCommand('clauduo.doctor') },
     );
     await menu(items, {
       title: 'Claude account for this window',
@@ -417,18 +417,18 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
   });
 
   // What clicking the status bar does: sign in if this window's account has no login yet, otherwise switch.
-  reg('claudeSwitchboard.statusBarClick', async () => {
+  reg('clauduo.statusBarClick', async () => {
     const p = state.active;
     if (p && !state.identity(p).signedIn) return signInFlow(p);
-    return vscode.commands.executeCommand('claudeSwitchboard.switch');
+    return vscode.commands.executeCommand('clauduo.switch');
   });
 
-  reg('claudeSwitchboard.useProfile', async (arg: Arg) => {
+  reg('clauduo.useProfile', async (arg: Arg) => {
     const p = await pick(arg, 'Use account in this window');
     if (p) await useInThisWindow(p);
   });
 
-  reg('claudeSwitchboard.add', async () => {
+  reg('clauduo.add', async () => {
     const name = await askName(undefined, 'Add Claude Account (1/4): name');
     if (!name) return;
     const color = await askColor(undefined, `Add Claude Account (2/4): colour for "${name}"`);
@@ -452,62 +452,62 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
     );
   });
 
-  reg('claudeSwitchboard.edit', async (arg: Arg) => {
+  reg('clauduo.edit', async (arg: Arg) => {
     const p = await pick(arg, 'Edit account');
     if (p) await editFlow(p);
   });
 
-  reg('claudeSwitchboard.signInHere', async (arg: Arg) => {
+  reg('clauduo.signInHere', async (arg: Arg) => {
     const p = fromArg(arg) ?? state.active ?? (await pick(undefined, 'Sign in'));
     if (p) await signInFlow(p);
   });
 
-  reg('claudeSwitchboard.openFolderAs', async (arg: Arg) => {
+  reg('clauduo.openFolderAs', async (arg: Arg) => {
     const p = await pick(arg, 'Open a new window as…');
     if (p) await openFolderAs(p);
   });
 
-  reg('claudeSwitchboard.signIn', async (arg: Arg) => {
+  reg('clauduo.signIn', async (arg: Arg) => {
     const p = await pick(arg, 'Sign in from a terminal');
     if (p) signInTerminal(p);
   });
 
-  reg('claudeSwitchboard.rename', async (arg: Arg) => {
+  reg('clauduo.rename', async (arg: Arg) => {
     const p = await pick(arg, 'Rename account');
     const n = p && (await askName(p.name, `Rename "${p.name}"`, p.id));
     if (p && n) saveProfile(p, { name: n });
   });
 
-  reg('claudeSwitchboard.setColor', async (arg: Arg) => {
+  reg('clauduo.setColor', async (arg: Arg) => {
     const p = await pick(arg, 'Change colour');
     const c = p && (await askColor(p.color, `Colour for "${p.name}"`));
     if (p && c) saveProfile(p, { color: c });
   });
 
-  reg('claudeSwitchboard.setIcon', async (arg: Arg) => {
+  reg('clauduo.setIcon', async (arg: Arg) => {
     const p = await pick(arg, 'Change icon');
     const i = p && (await askIcon(p.icon, p.color, `Icon for "${p.name}"`));
     if (p && i) saveProfile(p, { icon: i });
   });
 
-  reg('claudeSwitchboard.setNewWindowDefault', async (arg: Arg) => {
+  reg('clauduo.setNewWindowDefault', async (arg: Arg) => {
     const p = await pick(arg, 'Default account for new windows');
     if (p) toggleNewWindowDefault(p);
   });
 
-  reg('claudeSwitchboard.moreActions', async (arg: Arg) => {
+  reg('clauduo.moreActions', async (arg: Arg) => {
     const p = await pick(arg, 'Account actions');
     if (p) await moreActionsFlow(p);
   });
 
-  reg('claudeSwitchboard.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:hanifmianjee.claude-switchboard'));
+  reg('clauduo.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:your-publisher-id.clauduo'));
 
-  reg('claudeSwitchboard.addFolderRule', async (arg: Arg) => {
+  reg('clauduo.addFolderRule', async (arg: Arg) => {
     const p = await pick(arg, 'Always use an account for a folder');
     if (p) await addFolderRuleFor(p);
   });
 
-  reg('claudeSwitchboard.removeFolderRule', async (arg: Arg) => {
+  reg('clauduo.removeFolderRule', async (arg: Arg) => {
     // From an account's right-click menu: only that account's rules.
     const owner = fromArg(arg);
     const items = state.reg.folderRules
@@ -518,7 +518,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
     if (rule) removeRule(rule.folder);
   });
 
-  reg('claudeSwitchboard.copyCliCommand', async (arg: Arg) => {
+  reg('clauduo.copyCliCommand', async (arg: Arg) => {
     const p = await pick(arg, 'Copy terminal command');
     if (!p) return;
     const cmd = cliCommand(p, vscode.env.shell);
@@ -526,23 +526,23 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
     void vscode.window.showInformationMessage(`Copied: ${cmd}`);
   });
 
-  reg('claudeSwitchboard.reveal', async (arg: Arg) => {
+  reg('clauduo.reveal', async (arg: Arg) => {
     const p = await pick(arg, 'Reveal account folder');
     if (p) await vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(p.displayDir));
   });
 
-  reg('claudeSwitchboard.delete', async (arg: Arg) => {
+  reg('clauduo.delete', async (arg: Arg) => {
     const p = await pick(arg, 'Delete account', (x) => !x.isDefault);
     if (p) await deleteFlow(p);
   });
 
-  reg('claudeSwitchboard.doctor', () => runDoctor(state, out, { quietIfHealthy: false }));
-  reg('claudeSwitchboard.refresh', () => state.reload());
+  reg('clauduo.doctor', () => runDoctor(state, out, { quietIfHealthy: false }));
+  reg('clauduo.refresh', () => state.reload());
 
-  reg('claudeSwitchboard.removeAll', async () => {
+  reg('clauduo.removeAll', async () => {
     const preview = describeRevert();
     const choice = await vscode.window.showWarningMessage(
-      'Remove all Claude Switchboard data?',
+      'Remove all Clauduo data?',
       {
         modal: true,
         detail:
@@ -556,21 +556,21 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: Switchboar
     if (choice !== 'Remove Everything') return;
     out.show(true);
     await revertAll((l) => out.appendLine(l));
-    out.appendLine('Done. Claude Code is back to exactly how it was before Switchboard.');
+    out.appendLine('Done. Claude Code is back to exactly how it was before Clauduo.');
     state.reload();
     const after = await vscode.window.showInformationMessage(
-      'All Switchboard data removed. Restart extensions in this window so Claude Code uses your default account?',
+      'All Clauduo data removed. Restart extensions in this window so Claude Code uses your default account?',
       'Restart Extensions',
-      'Uninstall Switchboard Too',
+      'Uninstall Clauduo Too',
     );
-    if (after === 'Uninstall Switchboard Too') {
+    if (after === 'Uninstall Clauduo Too') {
       await vscode.commands.executeCommand('workbench.extensions.uninstallExtension', ctx.extension.id);
     }
     if (after) await restartForSwitch();
   });
 }
 
-function profileItem(state: SwitchboardState, p: Profile): vscode.QuickPickItem & { profile: Profile } {
+function profileItem(state: ClauduoState, p: Profile): vscode.QuickPickItem & { profile: Profile } {
   const id = state.identity(p);
   const active = state.active?.id === p.id;
   return {

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Use Multiple Claude Code Accounts in VS Code (Work &amp; Personal)</title>
 <meta name="description" content="Three ways to use more than one Claude Code account: CLAUDE_CONFIG_DIR aliases for the CLI, a separate OS user or WSL, or one account per VS Code window with a shared chat history. Pros, cons and setup.">
-<link rel="canonical" href="https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html">
+<link rel="canonical" href="https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="alternate icon" type="image/png" href="img/icon-256.png">
 <meta property="og:title" content="How to use multiple Claude Code accounts in VS Code">
 <meta property="og:description" content="Switch between work and personal Claude Code accounts without logging out: CLI aliases, separate users, or one account per VS Code window.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html">
-<meta property="og:image" content="https://hanif-mianjee.github.io/claude-switchboard/img/og-1280x640.png">
+<meta property="og:url" content="https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html">
+<meta property="og:image" content="https://your-github-username.github.io/clauduo/img/og-1280x640.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0A0E1A">
@@ -20,10 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"How to use multiple Claude Code accounts in VS Code","description":"Three ways to use more than one Claude Code account at once, with pros, cons and setup.","author":{"@type":"Person","name":"Hanif Mianjee"},"datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html","image":"https://hanif-mianjee.github.io/claude-switchboard/img/og-1280x640.png","about":["Claude Code","Visual Studio Code","CLAUDE_CONFIG_DIR"]}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How to use multiple Claude Code accounts in VS Code","description":"Three ways to use more than one Claude Code account at once, with pros, cons and setup.","author":{"@type":"Person","name":"Yuvraj Singh Rawal"},"datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html","image":"https://your-github-username.github.io/clauduo/img/og-1280x640.png","about":["Claude Code","Visual Studio Code","CLAUDE_CONFIG_DIR"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I be signed in to two Claude Code accounts at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code keeps one login per configuration folder, chosen with the CLAUDE_CONFIG_DIR environment variable. Two terminals, or two VS Code windows with Claude Switchboard, can each use a different folder and therefore a different account at the same time."}},{"@type":"Question","name":"How do I switch Claude Code accounts without logging out?","acceptedAnswer":{"@type":"Answer","text":"Give each account its own configuration folder instead of running /logout and /login. In a terminal, start Claude Code with CLAUDE_CONFIG_DIR pointing at that account\u2019s folder. In VS Code, Claude Switchboard does this per window and lets you switch from the status bar."}},{"@type":"Question","name":"Why doesn\u2019t CLAUDE_CONFIG_DIR in my terminal change the account in the VS Code extension?","acceptedAnswer":{"@type":"Answer","text":"The Claude Code panel in VS Code doesn\u2019t run in your terminal. It inherits the environment of the VS Code window\u2019s extension host, so variables set in your shell profile or terminal settings don\u2019t reach it. The claudeCode.environmentVariables setting does reach it, but it is machine-wide, so every window gets the same account."}},{"@type":"Question","name":"Do I lose my conversation history when I use a second account?","acceptedAnswer":{"@type":"Answer","text":"With plain CLAUDE_CONFIG_DIR folders, each account has its own history, so earlier chats seem to disappear when you switch. Claude Switchboard links the conversation folders back to ~/.claude, so every account sees and can resume the same history."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I be signed in to two Claude Code accounts at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code keeps one login per configuration folder, chosen with the CLAUDE_CONFIG_DIR environment variable. Two terminals, or two VS Code windows with Clauduo, can each use a different folder and therefore a different account at the same time."}},{"@type":"Question","name":"How do I switch Claude Code accounts without logging out?","acceptedAnswer":{"@type":"Answer","text":"Give each account its own configuration folder instead of running /logout and /login. In a terminal, start Claude Code with CLAUDE_CONFIG_DIR pointing at that account\u2019s folder. In VS Code, Clauduo does this per window and lets you switch from the status bar."}},{"@type":"Question","name":"Why doesn\u2019t CLAUDE_CONFIG_DIR in my terminal change the account in the VS Code extension?","acceptedAnswer":{"@type":"Answer","text":"The Claude Code panel in VS Code doesn\u2019t run in your terminal. It inherits the environment of the VS Code window\u2019s extension host, so variables set in your shell profile or terminal settings don\u2019t reach it. The claudeCode.environmentVariables setting does reach it, but it is machine-wide, so every window gets the same account."}},{"@type":"Question","name":"Do I lose my conversation history when I use a second account?","acceptedAnswer":{"@type":"Answer","text":"With plain CLAUDE_CONFIG_DIR folders, each account has its own history, so earlier chats seem to disappear when you switch. Clauduo links the conversation folders back to ~/.claude, so every account sees and can resume the same history."}}]}
 </script>
 <style>
   :root{
@@ -75,7 +75,7 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="index.html" aria-label="Claude Switchboard home">
+    <a class="brand" href="index.html" aria-label="Clauduo home">
       <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
         <defs>
           <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2340"/><stop offset="1" stop-color="#0A0E1A"/></linearGradient>
@@ -89,7 +89,7 @@
         <path d="M36 17 Q36 31 50 31 Q36 31 36 45 Q36 31 22 31 Q36 31 36 17 Z" fill="#F5A524"/>
         <path d="M94 93 Q94 103 104 103 Q94 103 94 113 Q94 103 84 103 Q94 103 94 93 Z" fill="#A78BFA"/>
       </svg>
-      <b>Claude Switchboard</b>
+      <b>Clauduo</b>
     </a>
   </div>
   <a href="index.html" class="back">← Back to home</a>
@@ -119,8 +119,8 @@ alias claude-personal='claude'          # the default ~/.claude</pre>
   <h2>Option 2: a separate OS user or WSL</h2>
   <p>A second user account on your computer (or, on Windows, a WSL distribution) has its own home folder, so it keeps its own Claude Code login, and its own VS Code if you run one there. It works, but it’s heavy: separate files, separate settings, separate extensions, and switching users to change accounts.</p>
 
-  <h2>Option 3: one account per VS Code window (Claude Switchboard)</h2>
-  <p><a href="index.html">Claude Switchboard</a> is a free, open-source VS Code extension built for this case. Each VS Code window gets its own Claude Code account, so a work window and a personal window can run side by side.</p>
+  <h2>Option 3: one account per VS Code window (Clauduo)</h2>
+  <p><a href="index.html">Clauduo</a> is a free, open-source VS Code extension built for this case. Each VS Code window gets its own Claude Code account, so a work window and a personal window can run side by side.</p>
   <ul>
     <li><b>Per window, not per machine.</b> It sets <code>CLAUDE_CONFIG_DIR</code> for each window before Claude Code starts there. Switch from the status bar or with <code>⌘⌥⇧C</code> / <code>Ctrl+Alt+Shift+C</code>.</li>
     <li><b>One shared history.</b> Every account’s folder links conversations, settings, skills, agents, commands and plugins back to <code>~/.claude</code>.</li>
@@ -128,11 +128,11 @@ alias claude-personal='claude'          # the default ~/.claude</pre>
     <li><b>Terminals follow the window</b>, so the <code>claude</code> CLI in an integrated terminal uses the same account as the panel.</li>
     <li><b>Clean uninstall:</b> removes the extra accounts and their logins, and never touches your original <code>~/.claude</code> or conversations.</li>
   </ul>
-  <p><a class="cta" href="https://marketplace.visualstudio.com/items?itemName=hanifmianjee.claude-switchboard" target="_blank" rel="noopener">Install for VS Code</a><a class="cta ghost" href="https://open-vsx.org/extension/hanifmianjee/claude-switchboard" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a></p>
+  <p><a class="cta" href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo" target="_blank" rel="noopener">Install for VS Code</a><a class="cta ghost" href="https://open-vsx.org/extension/your-publisher-id/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a></p>
 
   <h2>Comparison</h2>
   <div class="tablewrap"><table>
-    <thead><tr><th></th><th>Terminal aliases</th><th>Separate user / WSL</th><th>Claude Switchboard</th></tr></thead>
+    <thead><tr><th></th><th>Terminal aliases</th><th>Separate user / WSL</th><th>Clauduo</th></tr></thead>
     <tbody>
       <tr><td><b>Works in the VS Code panel</b></td><td class="no">No</td><td class="ok">Yes, in that user’s VS Code</td><td class="ok">Yes, per window</td></tr>
       <tr><td><b>Two accounts at the same time</b></td><td class="ok">Yes, in terminals</td><td class="ok">Yes</td><td class="ok">Yes, in windows and terminals</td></tr>
@@ -144,17 +144,17 @@ alias claude-personal='claude'          # the default ~/.claude</pre>
 
   <h2>FAQ</h2>
   <h3>Can I be signed in to two Claude Code accounts at the same time?</h3>
-  <p>Yes. Claude Code keeps one login per configuration folder, chosen with the <code>CLAUDE_CONFIG_DIR</code> environment variable. Two terminals, or two VS Code windows with Claude Switchboard, can each use a different folder and therefore a different account at the same time.</p>
+  <p>Yes. Claude Code keeps one login per configuration folder, chosen with the <code>CLAUDE_CONFIG_DIR</code> environment variable. Two terminals, or two VS Code windows with Clauduo, can each use a different folder and therefore a different account at the same time.</p>
   <h3>How do I switch Claude Code accounts without logging out?</h3>
-  <p>Give each account its own configuration folder instead of running <code>/logout</code> and <code>/login</code>. In a terminal, start Claude Code with <code>CLAUDE_CONFIG_DIR</code> pointing at that account’s folder. In VS Code, Claude Switchboard does this per window and lets you switch from the status bar.</p>
+  <p>Give each account its own configuration folder instead of running <code>/logout</code> and <code>/login</code>. In a terminal, start Claude Code with <code>CLAUDE_CONFIG_DIR</code> pointing at that account’s folder. In VS Code, Clauduo does this per window and lets you switch from the status bar.</p>
   <h3>Why doesn’t CLAUDE_CONFIG_DIR in my terminal change the account in the VS Code extension?</h3>
   <p>The Claude Code panel in VS Code doesn’t run in your terminal. It inherits the environment of the VS Code window’s extension host, so variables set in your shell profile or terminal settings don’t reach it. The <code>claudeCode.environmentVariables</code> setting does reach it, but it is machine-wide, so every window gets the same account.</p>
   <h3>Do I lose my conversation history when I use a second account?</h3>
-  <p>With plain <code>CLAUDE_CONFIG_DIR</code> folders, each account has its own history, so earlier chats seem to disappear when you switch. Claude Switchboard links the conversation folders back to <code>~/.claude</code>, so every account sees and can resume the same history.</p>
+  <p>With plain <code>CLAUDE_CONFIG_DIR</code> folders, each account has its own history, so earlier chats seem to disappear when you switch. Clauduo links the conversation folders back to <code>~/.claude</code>, so every account sees and can resume the same history.</p>
 
-  <p class="note">Claude Switchboard is unofficial and not affiliated with Anthropic. Use each account within its plan’s terms.</p>
+  <p class="note">Clauduo is unofficial and not affiliated with Anthropic. Use each account within its plan’s terms.</p>
   </main>
-  <footer>Open source · MIT · © 2026 Hanif Mianjee · <a href="index.html">Claude Switchboard</a> · <a href="https://github.com/hanif-mianjee/claude-switchboard" target="_blank" rel="noopener">Source code</a> · <a href="privacy.html">Privacy</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
+  <footer>Open source · MIT · © 2026 Yuvraj Singh Rawal · <a href="index.html">Clauduo</a> · <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Source code</a> · <a href="privacy.html">Privacy</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
 </div>
 </body>
 </html>

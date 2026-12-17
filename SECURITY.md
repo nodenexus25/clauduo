@@ -1,6 +1,6 @@
 # Security model
 
-Switchboard handles access to paid AI accounts, so it is designed to need as little trust as possible.
+Clauduo handles access to paid AI accounts, so it is designed to need as little trust as possible.
 
 ## What it never does
 
@@ -10,17 +10,17 @@ Switchboard handles access to paid AI accounts, so it is designed to need as lit
 - **Never writes Claude Code's configuration:** no `claudeCode.*` settings, no `~/.claude/settings.json`, no `~/.claude.json`.
 - **Never uses a shell.** The one external program, `/usr/bin/security`, is run with `execFile` and an argument array. The terminal command it types for "Sign in from terminal" contains only the profile folder path, which is quoted for the shell. A profile ID always matches `^[a-z0-9-]{1,32}$`, and display names never reach a command line.
 - **No network, no telemetry, no runtime dependencies.**
-- **Deletes nothing outside `~/.claude-switchboard`.** `safeRemove` refuses any other path and never follows links. In `~/.claude` the only removal is `rmdir` of folders it created itself, which fails safely if the folder isn't empty.
+- **Deletes nothing outside `~/.clauduo`.** `safeRemove` refuses any other path and never follows links. In `~/.claude` the only removal is `rmdir` of folders it created itself, which fails safely if the folder isn't empty.
 
 ## Inputs a workspace could control
 
-None. All settings are `application`-scoped, so a malicious `.vscode/settings.json` can't set them. Folder rules and profiles live in `~/.claude-switchboard/profiles.json`, which only you or the extension write.
+None. All settings are `application`-scoped, so a malicious `.vscode/settings.json` can't set them. Folder rules and profiles live in `~/.clauduo/profiles.json`, which only you or the extension write.
 
 ## Files it creates
 
-- `~/.claude-switchboard/profiles.json`: names, colours, folder rules (mode 600).
-- `~/.claude-switchboard/handoff.json`: lives for at most 2 minutes, used by "Open in New Window as…".
-- `~/.claude-switchboard/profiles/<id>/`: one per account (mode 700). It holds that account's `.claude.json` (mode 600), whatever Claude Code writes there, and links into `~/.claude`.
+- `~/.clauduo/profiles.json`: names, colours, folder rules (mode 600).
+- `~/.clauduo/handoff.json`: lives for at most 2 minutes, used by "Open in New Window as…".
+- `~/.clauduo/profiles/<id>/`: one per account (mode 700). It holds that account's `.claude.json` (mode 600), whatever Claude Code writes there, and links into `~/.claude`.
 - Empty shared folders in `~/.claude` (for example `agents/`) when they don't exist yet. Each is recorded and removed on uninstall if still empty.
 
 ## Reporting

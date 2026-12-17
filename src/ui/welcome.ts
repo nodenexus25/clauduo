@@ -1,14 +1,14 @@
 import * as crypto from 'crypto';
 import * as vscode from 'vscode';
 import { readRegistry } from '../core/registry';
-import { SwitchboardState } from '../state';
+import { ClauduoState } from '../state';
 import { majorMinor, notesBetween } from '../whatsNew';
 
-const LAST_VERSION_KEY = 'claudeSwitchboard.lastVersion';
-const HIDE_UPDATES_KEY = 'claudeSwitchboard.hideWhatsNew';
+const LAST_VERSION_KEY = 'clauduo.lastVersion';
+const HIDE_UPDATES_KEY = 'clauduo.hideWhatsNew';
 
-const REPO = 'https://github.com/hanif-mianjee/claude-switchboard';
-const SITE = 'https://hanif-mianjee.github.io/claude-switchboard/';
+const REPO = 'https://github.com/your-github-username/clauduo';
+const SITE = 'https://your-github-username.github.io/clauduo/';
 /** The only external links the page may open. */
 const LINKS: Record<string, string> = {
   site: SITE,
@@ -22,14 +22,14 @@ const LINKS: Record<string, string> = {
 };
 /** The only commands the page may run. */
 const COMMANDS = new Set([
-  'claudeSwitchboard.add',
-  'claudeSwitchboard.switch',
-  'claudeSwitchboard.edit',
-  'claudeSwitchboard.signInHere',
-  'claudeSwitchboard.openFolderAs',
-  'claudeSwitchboard.addFolderRule',
-  'claudeSwitchboard.doctor',
-  'workbench.view.extension.claudeSwitchboard',
+  'clauduo.add',
+  'clauduo.switch',
+  'clauduo.edit',
+  'clauduo.signInHere',
+  'clauduo.openFolderAs',
+  'clauduo.addFolderRule',
+  'clauduo.doctor',
+  'workbench.view.extension.clauduo',
 ]);
 
 type Mode = { kind: 'welcome' } | { kind: 'update'; from?: string };
@@ -41,7 +41,7 @@ export class WelcomePage implements vscode.Disposable {
 
   constructor(
     private readonly ctx: vscode.ExtensionContext,
-    private readonly state: SwitchboardState,
+    private readonly state: ClauduoState,
   ) {
     this.subs.push(state.onDidChange(() => this.render()));
   }
@@ -70,7 +70,7 @@ export class WelcomePage implements vscode.Disposable {
       return;
     }
     const media = vscode.Uri.joinPath(this.ctx.extensionUri, 'media');
-    this.panel = vscode.window.createWebviewPanel('claudeSwitchboard.welcome', 'Claude Switchboard', vscode.ViewColumn.Active, {
+    this.panel = vscode.window.createWebviewPanel('clauduo.welcome', 'Clauduo', vscode.ViewColumn.Active, {
       enableScripts: true,
       localResourceRoots: [media],
       retainContextWhenHidden: false,
@@ -123,7 +123,7 @@ export class WelcomePage implements vscode.Disposable {
     const needsSignIn = !!active && !this.state.identity(active).signedIn;
     const hero =
       this.mode.kind === 'update'
-        ? `<p class="eyebrow"><span class="pulse"></span>Updated to v${esc(version)}</p><h1>What's new in <span class="grad">Claude Switchboard</span></h1>`
+        ? `<p class="eyebrow"><span class="pulse"></span>Updated to v${esc(version)}</p><h1>What's new in <span class="grad">Clauduo</span></h1>`
         : `<p class="eyebrow"><span class="pulse"></span>Installed · v${esc(version)}</p><h1>Every window, <span class="grad">its own Claude.</span></h1>
            <p class="lead">Run your Claude Code accounts side by side, one per VS Code window, with one shared conversation history. Nothing of Claude's is changed.</p>`;
 
@@ -131,7 +131,7 @@ export class WelcomePage implements vscode.Disposable {
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src ${webview.cspSource}; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Switchboard</title>
+<title>Clauduo</title>
 <style nonce="${nonce}">
   :root{--bg:#0A0E1A;--bg2:#0F1424;--card:#131A2E;--line:rgba(148,163,184,.16);--ink:#F8FAFC;--sub:#94A3B8;--faint:#64748B;
     --amber:#F5A524;--violet:#A78BFA;--teal:#2DD4BF;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
@@ -179,30 +179,30 @@ export class WelcomePage implements vscode.Disposable {
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
-  <header><img src="${logo}" alt=""><div><div class="n">Claude Switchboard</div><div class="v">v${esc(version)} · unofficial · open source</div></div></header>
+  <header><img src="${logo}" alt=""><div><div class="n">Clauduo</div><div class="v">v${esc(version)} · unofficial · open source</div></div></header>
   ${hero}
-  ${needsSignIn ? `<div class="banner"><p><b>${esc(active!.name)}</b> is used in this window but isn't signed in yet.</p><button class="primary" data-cmd="claudeSwitchboard.signInHere">Sign in now</button></div>` : ''}
+  ${needsSignIn ? `<div class="banner"><p><b>${esc(active!.name)}</b> is used in this window but isn't signed in yet.</p><button class="primary" data-cmd="clauduo.signInHere">Sign in now</button></div>` : ''}
   ${notes ? `<h2>Release notes</h2>${notes}` : ''}
 
   <h2>Get started in three steps</h2>
   <div class="grid">
     <div class="card"><div class="k">01</div><h3>Add an account</h3><p>Give it a name, a colour and an icon. Your MCP servers and trusted folders come along.</p>
-      <button class="primary" data-cmd="claudeSwitchboard.add">Add account…</button></div>
-    <div class="card"><div class="k">02</div><h3>Sign in once</h3><p>Use it in a window and Claude Code shows its own sign-in screen. Switchboard never sees your tokens.</p>
-      <button data-cmd="claudeSwitchboard.signInHere">Sign in…</button></div>
+      <button class="primary" data-cmd="clauduo.add">Add account…</button></div>
+    <div class="card"><div class="k">02</div><h3>Sign in once</h3><p>Use it in a window and Claude Code shows its own sign-in screen. Clauduo never sees your tokens.</p>
+      <button data-cmd="clauduo.signInHere">Sign in…</button></div>
     <div class="card"><div class="k">03</div><h3>Run them side by side</h3><p>Switch any window in a second, or open a new window that's already on another account.</p>
-      <div class="row"><button data-cmd="claudeSwitchboard.switch">Switch…</button><button data-cmd="claudeSwitchboard.openFolderAs">New window as…</button></div></div>
+      <div class="row"><button data-cmd="clauduo.switch">Switch…</button><button data-cmd="clauduo.openFolderAs">New window as…</button></div></div>
   </div>
 
   <h2>Your accounts</h2>
   <ul class="accounts">${accounts}</ul>
-  <div class="row mt"><button data-cmd="workbench.view.extension.claudeSwitchboard">Open the Accounts sidebar</button><button data-cmd="claudeSwitchboard.doctor">Run Doctor</button></div>
+  <div class="row mt"><button data-cmd="workbench.view.extension.clauduo">Open the Accounts sidebar</button><button data-cmd="clauduo.doctor">Run Doctor</button></div>
 
   <h2>Good to know</h2>
   <ul class="tips">
     <li><kbd>${shortcut}</kbd> &nbsp;switches the account of the current window. The status bar (bottom left) always shows which one is in use; click it to switch.</li>
     <li><b>Conversations are shared.</b> Every account reads and writes the same history in <code>~/.claude</code>, so you can resume any chat with any account.</li>
-    <li><b>Folder rules</b> pick the account automatically, e.g. everything under <code>~/code/client-x</code>. <a data-cmd="claudeSwitchboard.addFolderRule" href="#">Add one…</a></li>
+    <li><b>Folder rules</b> pick the account automatically, e.g. everything under <code>~/code/client-x</code>. <a data-cmd="clauduo.addFolderRule" href="#">Add one…</a></li>
     <li><b>Terminals follow the window.</b> Running <code>claude</code> in an integrated terminal uses the same account as the panel.</li>
   </ul>
 
@@ -211,7 +211,7 @@ export class WelcomePage implements vscode.Disposable {
     <li>Never reads, copies or swaps your tokens</li>
     <li>Never writes Claude Code's settings</li>
     <li>No network, no telemetry, no dependencies</li>
-    <li>Deletes nothing outside ~/.claude-switchboard</li>
+    <li>Deletes nothing outside ~/.clauduo</li>
     <li>Uninstall removes everything it created</li>
     <li>MIT-licensed, ~2k lines you can read</li>
   </ul>

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { deleteLogins } from './keychain';
 import { lstatOrNull, linkProfile, rescueDir, rescueFile, RESCUE_DIRS, safeRemove, SHARED_FILES } from './linker';
-import { DEFAULT_PROFILE_ID, isInside, mainConfigDir, profileDir, profilesRoot, switchboardRoot } from './paths';
+import { DEFAULT_PROFILE_ID, isInside, mainConfigDir, profileDir, profilesRoot, clauduoRoot } from './paths';
 import { makeProfileId, ProfileMeta, readRegistry, safeIcon, updateRegistry } from './registry';
 import { seedGlobalJson } from './seed';
 
@@ -90,12 +90,12 @@ export function describeRevert(): string[] {
   const dirs = lstatOrNull(root) ? fs.readdirSync(root) : [];
   for (const d of dirs) lines.push(`Account folder and its login: ${path.join(root, d)}`);
   for (const p of readRegistry().createdInMain) lines.push(`Empty folder we created (only if still empty): ${p}`);
-  lines.push(`Everything under ${switchboardRoot()}`);
+  lines.push(`Everything under ${clauduoRoot()}`);
   return lines;
 }
 
 /**
- * Full revert, used by "Remove All Switchboard Data" and by the uninstall hook.
+ * Full revert, used by "Remove All Clauduo Data" and by the uninstall hook.
  * Leaves ~/.claude, ~/.claude.json and your default login exactly as they were,
  * plus any conversations created while using other accounts.
  */
@@ -121,8 +121,8 @@ export async function revertAll(log: Log): Promise<void> {
       // not empty: it is yours now, keep it
     }
   }
-  if (lstatOrNull(switchboardRoot())) {
-    safeRemove(switchboardRoot());
-    log(`Removed ${switchboardRoot()}`);
+  if (lstatOrNull(clauduoRoot())) {
+    safeRemove(clauduoRoot());
+    log(`Removed ${clauduoRoot()}`);
   }
 }

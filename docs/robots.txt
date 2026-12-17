@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hanif-mianjee.github.io/claude-switchboard/sitemap.xml
+Sitemap: https://your-github-username.github.io/clauduo/sitemap.xml

@@ -1,4 +1,4 @@
-# Developing Claude Switchboard
+# Developing Clauduo
 
 ## Requirements
 
@@ -11,8 +11,8 @@
 npm install
 npm run compile     # TypeScript → out/
 npm test            # compile + node --test (no VS Code needed)
-npm run package     # → claude-switchboard-<version>.vsix
-code --install-extension claude-switchboard-<version>.vsix
+npm run package     # → clauduo-<version>.vsix
+code --install-extension clauduo-<version>.vsix
 ```
 
 To try changes without installing, press **F5** in VS Code. This opens an Extension Development Host with the extension loaded from source.
@@ -39,14 +39,14 @@ These rules keep the extension trustworthy. Please keep them.
 1. **Never write Claude Code's configuration:** no `claudeCode.*` settings, `~/.claude/settings.json` or `~/.claude.json`.
 2. **Never read a token.** Keychain calls are limited to "does it exist" and "delete it".
 3. **No shell.** Use `execFile` with an argument array. Never put user-provided text into a command line.
-4. **Never delete outside `~/.claude-switchboard`.** Use `safeRemove` and the rescue helpers, which never follow links.
+4. **Never delete outside `~/.clauduo`.** Use `safeRemove` and the rescue helpers, which never follow links.
 5. **Keep `activate()`'s first step synchronous.** It must set `CLAUDE_CONFIG_DIR` before Claude Code activates.
 6. **Keep `src/core` free of `vscode` imports,** so the uninstall hook and the tests can use it.
 7. **Keep it free of runtime dependencies.**
 
 ## Tests
 
-`CLAUDE_SWITCHBOARD_HOME` redirects every path to a scratch folder, so the tests never touch your real `~/.claude`. They cover:
+`CLAUDUO_HOME` redirects every path to a scratch folder, so the tests never touch your real `~/.claude`. They cover:
 
 - registry parsing and sanitising (ids, icons);
 - the seed allowlist (no identity is copied);
@@ -61,9 +61,9 @@ Testing the uninstall hook by hand against a scratch home:
 
 ```sh
 SCRATCH=$(mktemp -d); mkdir -p "$SCRATCH/.claude/projects"
-CLAUDE_SWITCHBOARD_HOME="$SCRATCH" node -e "require('./out/src/core/profiles').createProfile('Test','charts.blue')"
-CLAUDE_SWITCHBOARD_HOME="$SCRATCH" node out/src/uninstall.js
-ls -la "$SCRATCH" "$SCRATCH/.claude"    # .claude-switchboard is gone; .claude unchanged
+CLAUDUO_HOME="$SCRATCH" node -e "require('./out/src/core/profiles').createProfile('Test','charts.blue')"
+CLAUDUO_HOME="$SCRATCH" node out/src/uninstall.js
+ls -la "$SCRATCH" "$SCRATCH/.claude"    # .clauduo is gone; .claude unchanged
 ```
 
 ## Manual end-to-end checklist
@@ -76,7 +76,7 @@ ls -la "$SCRATCH" "$SCRATCH/.claude"    # .claude-switchboard is gone; .claude u
 6. Run `claude` in an integrated terminal; it uses the window's account.
 7. **Edit Account**: rename, recolour and change the icon. The status bar and sidebar update in every window.
 8. **Run Doctor** reports no issues.
-9. **Remove All Switchboard Data**. `~/.claude-switchboard` is gone, Default still works, and conversations are intact.
+9. **Remove All Clauduo Data**. `~/.clauduo` is gone, Default still works, and conversations are intact.
 
 ## Releasing
 

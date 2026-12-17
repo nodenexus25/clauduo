@@ -7,7 +7,7 @@ import { mainConfigDir, profilesRoot } from '../core/paths';
 import { removeProfileDir } from '../core/profiles';
 import { updateRegistry } from '../core/registry';
 import { seedGlobalJson } from '../core/seed';
-import { CLAUDE_EXTENSION_ID, SwitchboardState } from '../state';
+import { CLAUDE_EXTENSION_ID, ClauduoState } from '../state';
 
 interface Fix {
   label: string;
@@ -15,7 +15,7 @@ interface Fix {
 }
 
 /** Checks everything that could make an account switch misbehave, and offers repairs. */
-export async function runDoctor(state: SwitchboardState, out: vscode.OutputChannel, opts: { quietIfHealthy: boolean }): Promise<void> {
+export async function runDoctor(state: ClauduoState, out: vscode.OutputChannel, opts: { quietIfHealthy: boolean }): Promise<void> {
   state.reload();
   const lines: string[] = [];
   const fixes: Fix[] = [];
@@ -24,7 +24,7 @@ export async function runDoctor(state: SwitchboardState, out: vscode.OutputChann
   const bad = (s: string) => lines.push(`  ✗ ${s}`);
   let problems = 0;
 
-  lines.push(`Claude Switchboard Doctor (${new Date().toLocaleString()})`, '');
+  lines.push(`Clauduo Doctor (${new Date().toLocaleString()})`, '');
   lines.push('This window');
   const active = state.active;
   const envNow = process.env.CLAUDE_CONFIG_DIR;
@@ -39,17 +39,17 @@ export async function runDoctor(state: SwitchboardState, out: vscode.OutputChann
     warn(`An external CLAUDE_CONFIG_DIR is in charge: ${envNow}`);
   }
   if (state.claudeStartedFirst) {
-    warn('Claude Code started before Switchboard in this window. Reload the window so it surely uses this account.');
+    warn('Claude Code started before Clauduo in this window. Reload the window so it surely uses this account.');
     problems++;
   }
   if (!vscode.extensions.getExtension(CLAUDE_EXTENSION_ID)) warn('The Claude Code extension (anthropic.claude-code) is not installed.');
 
-  lines.push('', 'Things that could override the account (Switchboard never changes these)');
+  lines.push('', 'Things that could override the account (Clauduo never changes these)');
   const claudeCfg = vscode.workspace.getConfiguration('claudeCode');
   const envVars = claudeCfg.get<{ name?: string; value?: string }[]>('environmentVariables') ?? [];
   const override = Array.isArray(envVars) ? envVars.find((v) => v?.name === 'CLAUDE_CONFIG_DIR') : undefined;
   if (override) {
-    bad(`Setting "claudeCode.environmentVariables" sets CLAUDE_CONFIG_DIR=${override.value}. It overrides Switchboard in EVERY window; remove it from your user settings.`);
+    bad(`Setting "claudeCode.environmentVariables" sets CLAUDE_CONFIG_DIR=${override.value}. It overrides Clauduo in EVERY window; remove it from your user settings.`);
     problems++;
   } else ok('claudeCode.environmentVariables does not set CLAUDE_CONFIG_DIR');
   if (claudeCfg.get<string>('claudeProcessWrapper')) {
@@ -58,7 +58,7 @@ export async function runDoctor(state: SwitchboardState, out: vscode.OutputChann
   try {
     const s = JSON.parse(fs.readFileSync(path.join(mainConfigDir(), 'settings.json'), 'utf8'));
     if (s?.env && Object.prototype.hasOwnProperty.call(s.env, 'CLAUDE_CONFIG_DIR')) {
-      bad('~/.claude/settings.json sets env.CLAUDE_CONFIG_DIR, which overrides Switchboard. Remove it.');
+      bad('~/.claude/settings.json sets env.CLAUDE_CONFIG_DIR, which overrides Clauduo. Remove it.');
       problems++;
     } else ok('~/.claude/settings.json does not set CLAUDE_CONFIG_DIR');
   } catch {
@@ -138,13 +138,13 @@ export async function runDoctor(state: SwitchboardState, out: vscode.OutputChann
   lines.forEach((l) => out.appendLine(l));
 
   if (!problems) {
-    if (!opts.quietIfHealthy) void vscode.window.showInformationMessage('Claude Switchboard: everything looks healthy.', 'Show Report').then((c) => c && out.show(true));
+    if (!opts.quietIfHealthy) void vscode.window.showInformationMessage('Clauduo: everything looks healthy.', 'Show Report').then((c) => c && out.show(true));
     return;
   }
   if (opts.quietIfHealthy && !fixes.length) return;
   if (!opts.quietIfHealthy) out.show(true);
   if (!fixes.length) return;
-  const choice = await vscode.window.showWarningMessage(`Claude Switchboard found ${fixes.length} fixable issue(s).`, 'Repair', 'Show Report');
+  const choice = await vscode.window.showWarningMessage(`Clauduo found ${fixes.length} fixable issue(s).`, 'Repair', 'Show Report');
   if (choice === 'Show Report') return out.show(true);
   if (choice !== 'Repair') return;
   out.appendLine('');
@@ -159,5 +159,5 @@ export async function runDoctor(state: SwitchboardState, out: vscode.OutputChann
     }
   }
   state.reload();
-  void vscode.window.showInformationMessage('Claude Switchboard: repairs done. See the report for details.', 'Show Report').then((c) => c && out.show(true));
+  void vscode.window.showInformationMessage('Clauduo: repairs done. See the report for details.', 'Show Report').then((c) => c && out.show(true));
 }

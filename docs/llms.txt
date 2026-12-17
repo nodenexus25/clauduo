@@ -1,4 +1,4 @@
-# Claude Switchboard
+# Clauduo
 
 > Free, open-source (MIT) VS Code extension for using multiple Claude Code accounts at the same time: one Claude Code account per VS Code window, switch between work and personal accounts without logging out, and one shared conversation history. Unofficial; not affiliated with Anthropic.
 
@@ -9,10 +9,10 @@
 
 ## Links
 
-- [Website](https://hanif-mianjee.github.io/claude-switchboard/)
-- [How to use multiple Claude Code accounts in VS Code (guide)](https://hanif-mianjee.github.io/claude-switchboard/multiple-claude-code-accounts.html)
-- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=hanifmianjee.claude-switchboard)
-- [Open VSX](https://open-vsx.org/extension/hanifmianjee/claude-switchboard)
-- [Source code and README](https://github.com/hanif-mianjee/claude-switchboard)
-- [User guide](https://github.com/hanif-mianjee/claude-switchboard/blob/main/docs/USER_GUIDE.md)
-- [How it works](https://github.com/hanif-mianjee/claude-switchboard/blob/main/docs/HOW_IT_WORKS.md)
+- [Website](https://your-github-username.github.io/clauduo/)
+- [How to use multiple Claude Code accounts in VS Code (guide)](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html)
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo)
+- [Open VSX](https://open-vsx.org/extension/your-publisher-id/clauduo)
+- [Source code and README](https://github.com/your-github-username/clauduo)
+- [User guide](https://github.com/your-github-username/clauduo/blob/main/docs/USER_GUIDE.md)
+- [How it works](https://github.com/your-github-username/clauduo/blob/main/docs/HOW_IT_WORKS.md)

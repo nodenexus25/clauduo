@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { isInside, mainConfigDir, switchboardRoot } from './paths';
+import { isInside, mainConfigDir, clauduoRoot } from './paths';
 
 /**
  * Shared items: each profile dir holds a link to the item in ~/.claude, so all
@@ -159,11 +159,11 @@ export function verifyProfile(profileDir: string): LinkIssue[] {
 
 /**
  * Recursively deletes `p` without following links: links are unlinked, never
- * entered. Refuses to touch anything outside ~/.claude-switchboard.
+ * entered. Refuses to touch anything outside ~/.clauduo.
  */
 export function safeRemove(p: string): void {
-  if (!isInside(p, switchboardRoot()) && path.resolve(p) !== path.resolve(switchboardRoot())) {
-    throw new Error(`Refusing to delete outside ${switchboardRoot()}: ${p}`);
+  if (!isInside(p, clauduoRoot()) && path.resolve(p) !== path.resolve(clauduoRoot())) {
+    throw new Error(`Refusing to delete outside ${clauduoRoot()}: ${p}`);
   }
   removeNoFollow(p);
 }

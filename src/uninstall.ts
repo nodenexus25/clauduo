@@ -6,9 +6,9 @@
  */
 import { revertAll } from './core/profiles';
 
-revertAll((line) => console.log(`[claude-switchboard] ${line}`))
-  .then(() => console.log('[claude-switchboard] uninstall clean-up finished'))
+revertAll((line) => console.log(`[clauduo] ${line}`))
+  .then(() => console.log('[clauduo] uninstall clean-up finished'))
   .catch((e) => {
-    console.error('[claude-switchboard] uninstall clean-up failed:', e);
+    console.error('[clauduo] uninstall clean-up failed:', e);
     process.exitCode = 1;
   });

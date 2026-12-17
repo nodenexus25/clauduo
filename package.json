@@ -1,11 +1,11 @@
 {
-  "name": "claude-switchboard",
-  "displayName": "Claude Switchboard: Multiple Claude Code Accounts",
+  "name": "clauduo",
+  "displayName": "Clauduo: Multi-Account for Claude Code",
   "description": "Use multiple Claude Code accounts in VS Code at the same time. Switch between work and personal accounts without logging out: one account per window, one shared chat history. Unofficial, open source.",
   "version": "0.3.1",
-  "publisher": "hanifmianjee",
+  "publisher": "your-publisher-id",
   "author": {
-    "name": "Hanif Mianjee"
+    "name": "Yuvraj Singh Rawal"
   },
   "license": "MIT",
   "icon": "media/icon.png",
@@ -16,13 +16,13 @@
   "pricing": "Free",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hanif-mianjee/claude-switchboard.git"
+    "url": "https://github.com/your-github-username/clauduo.git"
   },
-  "homepage": "https://hanif-mianjee.github.io/claude-switchboard/",
+  "homepage": "https://your-github-username.github.io/clauduo/",
   "bugs": {
-    "url": "https://github.com/hanif-mianjee/claude-switchboard/issues"
+    "url": "https://github.com/your-github-username/clauduo/issues"
   },
-  "qna": "https://github.com/hanif-mianjee/claude-switchboard/issues",
+  "qna": "https://github.com/your-github-username/clauduo/issues",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -76,341 +76,341 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "claudeSwitchboard",
-          "title": "Claude Switchboard",
-          "icon": "resources/switchboard.svg"
+          "id": "clauduo",
+          "title": "Clauduo",
+          "icon": "resources/clauduo.svg"
         }
       ]
     },
     "views": {
-      "claudeSwitchboard": [
+      "clauduo": [
         {
-          "id": "claudeSwitchboard.profiles",
+          "id": "clauduo.profiles",
           "name": "Accounts",
-          "icon": "resources/switchboard.svg",
-          "contextualTitle": "Claude Switchboard"
+          "icon": "resources/clauduo.svg",
+          "contextualTitle": "Clauduo"
         }
       ]
     },
     "commands": [
       {
-        "command": "claudeSwitchboard.switch",
+        "command": "clauduo.switch",
         "title": "Switch Account…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(arrow-swap)"
       },
       {
-        "command": "claudeSwitchboard.useProfile",
+        "command": "clauduo.useProfile",
         "title": "Use in This Window",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(arrow-swap)"
       },
       {
-        "command": "claudeSwitchboard.add",
+        "command": "clauduo.add",
         "title": "Add Account…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(add)"
       },
       {
-        "command": "claudeSwitchboard.edit",
+        "command": "clauduo.edit",
         "title": "Edit Account…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(edit)"
       },
       {
-        "command": "claudeSwitchboard.signInHere",
+        "command": "clauduo.signInHere",
         "title": "Sign In…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(sign-in)"
       },
       {
-        "command": "claudeSwitchboard.openFolderAs",
+        "command": "clauduo.openFolderAs",
         "title": "Open in New Window as…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(empty-window)"
       },
       {
-        "command": "claudeSwitchboard.signIn",
+        "command": "clauduo.signIn",
         "title": "Sign In from Terminal",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(terminal)"
       },
       {
-        "command": "claudeSwitchboard.rename",
+        "command": "clauduo.rename",
         "title": "Rename…",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.setColor",
+        "command": "clauduo.setColor",
         "title": "Change Colour…",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.setIcon",
+        "command": "clauduo.setIcon",
         "title": "Change Icon…",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.setNewWindowDefault",
+        "command": "clauduo.setNewWindowDefault",
         "title": "Make Default for New Windows",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(star-empty)"
       },
       {
-        "command": "claudeSwitchboard.addFolderRule",
+        "command": "clauduo.addFolderRule",
         "title": "Always Use for a Folder…",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.removeFolderRule",
+        "command": "clauduo.removeFolderRule",
         "title": "Remove Folder Rule",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(close)"
       },
       {
-        "command": "claudeSwitchboard.copyCliCommand",
+        "command": "clauduo.copyCliCommand",
         "title": "Copy Terminal Command",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.reveal",
+        "command": "clauduo.reveal",
         "title": "Reveal Account Folder",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.delete",
+        "command": "clauduo.delete",
         "title": "Delete Account…",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.doctor",
+        "command": "clauduo.doctor",
         "title": "Run Doctor",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(pulse)"
       },
       {
-        "command": "claudeSwitchboard.refresh",
+        "command": "clauduo.refresh",
         "title": "Refresh",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(refresh)"
       },
       {
-        "command": "claudeSwitchboard.removeAll",
-        "title": "Remove All Switchboard Data…",
-        "category": "Claude Switchboard"
+        "command": "clauduo.removeAll",
+        "title": "Remove All Clauduo Data…",
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.statusBarClick",
+        "command": "clauduo.statusBarClick",
         "title": "Status Bar Action",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.showWelcome",
+        "command": "clauduo.showWelcome",
         "title": "Welcome & Getting Started",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(info)"
       },
       {
-        "command": "claudeSwitchboard.showWhatsNew",
+        "command": "clauduo.showWhatsNew",
         "title": "What's New",
-        "category": "Claude Switchboard"
+        "category": "Clauduo"
       },
       {
-        "command": "claudeSwitchboard.moreActions",
+        "command": "clauduo.moreActions",
         "title": "Account Actions…",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(ellipsis)"
       },
       {
-        "command": "claudeSwitchboard.openSettings",
+        "command": "clauduo.openSettings",
         "title": "Settings",
-        "category": "Claude Switchboard",
+        "category": "Clauduo",
         "icon": "$(gear)"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "claudeSwitchboard.add",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.add",
+          "when": "view == clauduo.profiles",
           "group": "navigation@1"
         },
         {
-          "command": "claudeSwitchboard.switch",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.switch",
+          "when": "view == clauduo.profiles",
           "group": "navigation@2"
         },
         {
-          "command": "claudeSwitchboard.doctor",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.doctor",
+          "when": "view == clauduo.profiles",
           "group": "navigation@3"
         },
         {
-          "command": "claudeSwitchboard.refresh",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.refresh",
+          "when": "view == clauduo.profiles",
           "group": "navigation@4"
         },
         {
-          "command": "claudeSwitchboard.addFolderRule",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.addFolderRule",
+          "when": "view == clauduo.profiles",
           "group": "1_accounts@1"
         },
         {
-          "command": "claudeSwitchboard.setNewWindowDefault",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.setNewWindowDefault",
+          "when": "view == clauduo.profiles",
           "group": "1_accounts@2"
         },
         {
-          "command": "claudeSwitchboard.openFolderAs",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.openFolderAs",
+          "when": "view == clauduo.profiles",
           "group": "1_accounts@3"
         },
         {
-          "command": "claudeSwitchboard.showWelcome",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.showWelcome",
+          "when": "view == clauduo.profiles",
           "group": "2_help@1"
         },
         {
-          "command": "claudeSwitchboard.showWhatsNew",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.showWhatsNew",
+          "when": "view == clauduo.profiles",
           "group": "2_help@2"
         },
         {
-          "command": "claudeSwitchboard.openSettings",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.openSettings",
+          "when": "view == clauduo.profiles",
           "group": "2_help@3"
         },
         {
-          "command": "claudeSwitchboard.removeAll",
-          "when": "view == claudeSwitchboard.profiles",
+          "command": "clauduo.removeAll",
+          "when": "view == clauduo.profiles",
           "group": "9_danger@1"
         }
       ],
       "view/item/context": [
         {
-          "command": "claudeSwitchboard.signInHere",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:[a-z]+:out:/",
+          "command": "clauduo.signInHere",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:[a-z]+:out:/",
           "group": "inline@0"
         },
         {
-          "command": "claudeSwitchboard.useProfile",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /:inactive:/",
+          "command": "clauduo.useProfile",
+          "when": "view == clauduo.profiles && viewItem =~ /:inactive:/",
           "group": "inline@1"
         },
         {
-          "command": "claudeSwitchboard.openFolderAs",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.openFolderAs",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "inline@2"
         },
         {
-          "command": "claudeSwitchboard.setNewWindowDefault",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /:nostar$/",
+          "command": "clauduo.setNewWindowDefault",
+          "when": "view == clauduo.profiles && viewItem =~ /:nostar$/",
           "group": "inline@3"
         },
         {
-          "command": "claudeSwitchboard.edit",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.edit",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "inline@4"
         },
         {
-          "command": "claudeSwitchboard.useProfile",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /:inactive:/",
+          "command": "clauduo.useProfile",
+          "when": "view == clauduo.profiles && viewItem =~ /:inactive:/",
           "group": "1_use@1"
         },
         {
-          "command": "claudeSwitchboard.openFolderAs",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.openFolderAs",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "1_use@2"
         },
         {
-          "command": "claudeSwitchboard.signInHere",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.signInHere",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "1_use@3"
         },
         {
-          "command": "claudeSwitchboard.setNewWindowDefault",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.setNewWindowDefault",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "2_default@1"
         },
         {
-          "command": "claudeSwitchboard.addFolderRule",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.addFolderRule",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "2_default@2"
         },
         {
-          "command": "claudeSwitchboard.removeFolderRule",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.removeFolderRule",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "2_default@3"
         },
         {
-          "command": "claudeSwitchboard.edit",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.edit",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "3_edit@1"
         },
         {
-          "command": "claudeSwitchboard.rename",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.rename",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "3_edit@2"
         },
         {
-          "command": "claudeSwitchboard.setColor",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.setColor",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "3_edit@3"
         },
         {
-          "command": "claudeSwitchboard.setIcon",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.setIcon",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "3_edit@4"
         },
         {
-          "command": "claudeSwitchboard.signIn",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.signIn",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "4_tools@1"
         },
         {
-          "command": "claudeSwitchboard.copyCliCommand",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.copyCliCommand",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "4_tools@2"
         },
         {
-          "command": "claudeSwitchboard.reveal",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:/",
+          "command": "clauduo.reveal",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:/",
           "group": "4_tools@3"
         },
         {
-          "command": "claudeSwitchboard.delete",
-          "when": "view == claudeSwitchboard.profiles && viewItem =~ /^profile:custom:/",
+          "command": "clauduo.delete",
+          "when": "view == clauduo.profiles && viewItem =~ /^profile:custom:/",
           "group": "9_danger@1"
         }
       ],
       "commandPalette": [
         {
-          "command": "claudeSwitchboard.refresh",
+          "command": "clauduo.refresh",
           "when": "false"
         },
         {
-          "command": "claudeSwitchboard.statusBarClick",
+          "command": "clauduo.statusBarClick",
           "when": "false"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "claudeSwitchboard.switch",
+        "command": "clauduo.switch",
         "key": "ctrl+alt+shift+c",
         "mac": "cmd+alt+shift+c"
       }
     ],
     "configuration": {
-      "title": "Claude Switchboard",
+      "title": "Clauduo",
       "properties": {
-        "claudeSwitchboard.confirmBeforeSwitch": {
+        "clauduo.confirmBeforeSwitch": {
           "type": "boolean",
           "default": true,
           "scope": "application",
           "description": "Ask before restarting extensions in a window to switch its Claude account."
         },
-        "claudeSwitchboard.statusBar.email": {
+        "clauduo.statusBar.email": {
           "type": "string",
           "enum": [
             "short",
@@ -426,7 +426,7 @@
           ],
           "description": "How the account's email appears next to its name in the status bar."
         },
-        "claudeSwitchboard.statusBar.colorize": {
+        "clauduo.statusBar.colorize": {
           "type": "boolean",
           "default": true,
           "scope": "application",
@@ -444,7 +444,7 @@
     "package": "vsce package --no-dependencies",
     "bump": "sh scripts/bump.sh",
     "publish:vsce": "vsce publish --no-dependencies",
-    "publish:ovsx": "npx --yes ovsx publish claude-switchboard-$npm_package_version.vsix",
+    "publish:ovsx": "npx --yes ovsx publish clauduo-$npm_package_version.vsix",
     "assets": "cd store-assets && npm install --no-audit --no-fund && npm run build"
   },
   "devDependencies": {

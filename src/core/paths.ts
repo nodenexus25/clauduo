@@ -2,10 +2,10 @@ import * as os from 'os';
 import * as path from 'path';
 
 /**
- * All filesystem locations used by Claude Switchboard.
+ * All filesystem locations used by Clauduo.
  *
  * Everything is computed lazily so tests (and the uninstall script) can point
- * the whole extension at a scratch directory with CLAUDE_SWITCHBOARD_HOME.
+ * the whole extension at a scratch directory with CLAUDUO_HOME.
  */
 
 export const DEFAULT_PROFILE_ID = 'default';
@@ -14,7 +14,7 @@ export const DEFAULT_PROFILE_ID = 'default';
 export const PROFILE_ID_RE = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/;
 
 export function homeDir(): string {
-  return process.env.CLAUDE_SWITCHBOARD_HOME || os.homedir();
+  return process.env.CLAUDUO_HOME || os.homedir();
 }
 
 /** Claude Code's own default config dir (`~/.claude`). Never modified by us except for creating missing shared folders. */
@@ -28,20 +28,20 @@ export function mainGlobalJson(): string {
 }
 
 /** Root of everything this extension owns. Removing it removes all profiles. */
-export function switchboardRoot(): string {
-  return path.join(homeDir(), '.claude-switchboard');
+export function clauduoRoot(): string {
+  return path.join(homeDir(), '.clauduo');
 }
 
 export function profilesRoot(): string {
-  return path.join(switchboardRoot(), 'profiles');
+  return path.join(clauduoRoot(), 'profiles');
 }
 
 export function registryFile(): string {
-  return path.join(switchboardRoot(), 'profiles.json');
+  return path.join(clauduoRoot(), 'profiles.json');
 }
 
 export function handoffFile(): string {
-  return path.join(switchboardRoot(), 'handoff.json');
+  return path.join(clauduoRoot(), 'handoff.json');
 }
 
 export function profileDir(id: string): string {

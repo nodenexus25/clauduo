@@ -1,4 +1,4 @@
-# How Claude Switchboard works
+# How Clauduo works
 
 This is the technical design, for anyone who wants to audit the extension or change it. For using it, see [USER_GUIDE.md](USER_GUIDE.md).
 
@@ -15,24 +15,24 @@ So if `CLAUDE_CONFIG_DIR` is set in a window's extension host before Claude Code
 
 ```
 VS Code starts the window's extension host
- └─ "*" activation: Switchboard.activate()            (before onStartupFinished)
-     1. read ~/.claude-switchboard/profiles.json       (synchronous)
+ └─ "*" activation: Clauduo.activate()            (before onStartupFinished)
+     1. read ~/.clauduo/profiles.json       (synchronous)
      2. resolve this window's account                  (synchronous, see "Resolution")
      3. process.env.CLAUDE_CONFIG_DIR = folder | delete
      4. terminal environment collection: same value
      5. UI: status bar, sidebar, commands, watchers
  └─ onStartupFinished: Claude Code activates and inherits CLAUDE_CONFIG_DIR
- └─ +4 s: Switchboard adds any missing shared links, then runs a silent Doctor
+ └─ +4 s: Clauduo adds any missing shared links, then runs a silent Doctor
 ```
 
-If Claude Code is somehow already active when Switchboard activates (for example straight after installing Switchboard), the status bar tooltip and Doctor say so and offer to reload the window. This only matters when the window uses a non-default account.
+If Claude Code is somehow already active when Clauduo activates (for example straight after installing Clauduo), the status bar tooltip and Doctor say so and offer to reload the window. This only matters when the window uses a non-default account.
 
 ## Switching
 
 1. Save the chosen account id in `workspaceState`. This is VS Code's per-workspace storage; nothing is written into the project.
 2. Run `workbench.action.restartExtensionHost`.
 
-The new extension host starts with VS Code's original environment, and Switchboard applies the new account before Claude Code starts. Editors stay open. Claude Code's `continueAfterReload` handles interrupted replies.
+The new extension host starts with VS Code's original environment, and Clauduo applies the new account before Claude Code starts. Editors stay open. Claude Code's `continueAfterReload` handles interrupted replies.
 
 ## Resolution
 
@@ -40,7 +40,7 @@ The new extension host starts with VS Code's original environment, and Switchboa
 
 | # | Source | Stored in |
 | --- | --- | --- |
-| 1 | Hand-off from **Open in New Window as…** | `~/.claude-switchboard/handoff.json`, keyed by folder, valid for 2 minutes and used once |
+| 1 | Hand-off from **Open in New Window as…** | `~/.clauduo/handoff.json`, keyed by folder, valid for 2 minutes and used once |
 | 2 | Choice made in this window | `workspaceState` |
 | 3 | `CLAUDE_CONFIG_DIR` VS Code was started with | the environment; if it is one of our folders it maps to that account, otherwise **External** and left alone |
 | 4 | Folder rule (most specific match) | `profiles.json` |
@@ -56,7 +56,7 @@ The hand-off uses a file rather than VS Code `globalState` because the new windo
 ```
 ~/.claude/                         Claude Code default (never modified, except empty shared folders it lacked)
 ~/.claude.json                     Claude Code default global state (read-only for us)
-~/.claude-switchboard/             everything Switchboard owns
+~/.clauduo/             everything Clauduo owns
 ├── profiles.json                  accounts, colours, icons, folder rules, bookkeeping (0600)
 ├── handoff.json                   transient
 └── profiles/<id>/                 CLAUDE_CONFIG_DIR of one account (0700)
@@ -86,9 +86,9 @@ The hand-off uses a file rather than VS Code `globalState` because the new windo
 1. **Rescue.** For the shared folders that hold your data (`projects`, `file-history`, `plans`, `todos`, `skills`, `agents`, `commands`, `output-styles`, `hooks`), any real (unlinked) copy is merged into `~/.claude`. New entries are moved, identical files dropped, and differing files kept as `.rescued-<id>`. Nothing is ever overwritten.
 2. **Shared files.** Diverged shared files are saved as `~/.claude/<name>.rescued-<id>`, but only if their content differs.
 3. **Login.** On macOS, `security delete-generic-password -s` removes both service names derived from the folder.
-4. **Delete.** `safeRemove` deletes the folder, unlinking links without following them. It refuses any path outside `~/.claude-switchboard`.
+4. **Delete.** `safeRemove` deletes the folder, unlinking links without following them. It refuses any path outside `~/.clauduo`.
 
-`revertAll` runs that for every folder under `profiles/` (including ones the registry forgot), runs `rmdir` on recorded empty folders in `~/.claude` (which fails harmlessly if they are not empty), and deletes `~/.claude-switchboard`. The `vscode:uninstall` hook runs `out/src/uninstall.js`, which calls `revertAll` with plain Node.
+`revertAll` runs that for every folder under `profiles/` (including ones the registry forgot), runs `rmdir` on recorded empty folders in `~/.claude` (which fails harmlessly if they are not empty), and deletes `~/.clauduo`. The `vscode:uninstall` hook runs `out/src/uninstall.js`, which calls `revertAll` with plain Node.
 
 ## Security choices
 

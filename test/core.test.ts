@@ -10,7 +10,7 @@ import { leaveHandoff, takeHandoff } from '../src/core/handoff';
 import { readIdentity } from '../src/core/identity';
 import { configDirHash, keychainServices } from '../src/core/keychain';
 import { repairItem, safeRemove, SHARED_DIRS, verifyProfile } from '../src/core/linker';
-import { mainConfigDir, mainGlobalJson, profileDir, profilesRoot, switchboardRoot } from '../src/core/paths';
+import { mainConfigDir, mainGlobalJson, profileDir, profilesRoot, clauduoRoot } from '../src/core/paths';
 import { createProfile, deleteProfile, removeProfileDir, revertAll } from '../src/core/profiles';
 import { makeProfileId, readRegistry } from '../src/core/registry';
 import { matchFolderRule, resolveProfile } from '../src/core/resolver';
@@ -62,14 +62,14 @@ function snapshot(root: string): Record<string, string> {
 }
 
 beforeEach(() => {
-  home = fs.mkdtempSync(path.join(os.tmpdir(), 'switchboard-test-'));
-  process.env.CLAUDE_SWITCHBOARD_HOME = home;
+  home = fs.mkdtempSync(path.join(os.tmpdir(), 'clauduo-test-'));
+  process.env.CLAUDUO_HOME = home;
   makeMainClaude();
 });
 
 afterEach(() => {
   fs.rmSync(home, { recursive: true, force: true });
-  delete process.env.CLAUDE_SWITCHBOARD_HOME;
+  delete process.env.CLAUDUO_HOME;
 });
 
 describe('registry', () => {
@@ -82,15 +82,15 @@ describe('registry', () => {
   });
 
   it('survives a damaged registry file', () => {
-    fs.mkdirSync(switchboardRoot(), { recursive: true });
-    fs.writeFileSync(path.join(switchboardRoot(), 'profiles.json'), '{not json');
+    fs.mkdirSync(clauduoRoot(), { recursive: true });
+    fs.writeFileSync(path.join(clauduoRoot(), 'profiles.json'), '{not json');
     assert.deepEqual(readRegistry().profiles, []);
   });
 
   it('keeps only known icons, falling back to the person icon', () => {
-    fs.mkdirSync(switchboardRoot(), { recursive: true });
+    fs.mkdirSync(clauduoRoot(), { recursive: true });
     fs.writeFileSync(
-      path.join(switchboardRoot(), 'profiles.json'),
+      path.join(clauduoRoot(), 'profiles.json'),
       JSON.stringify({ defaultIcon: 'rocket', profiles: [{ id: 'a', name: 'A', icon: 'briefcase' }, { id: 'b', name: 'B', icon: 'x" onclick' }] }),
     );
     const reg = readRegistry();
@@ -101,9 +101,9 @@ describe('registry', () => {
   });
 
   it('ignores unsafe ids in the registry file', () => {
-    fs.mkdirSync(switchboardRoot(), { recursive: true });
+    fs.mkdirSync(clauduoRoot(), { recursive: true });
     fs.writeFileSync(
-      path.join(switchboardRoot(), 'profiles.json'),
+      path.join(clauduoRoot(), 'profiles.json'),
       JSON.stringify({ profiles: [{ id: '../evil', name: 'x' }, { id: 'ok', name: 'Ok' }] }),
     );
     assert.deepEqual(readRegistry().profiles.map((p) => p.id), ['ok']);
@@ -137,7 +137,10 @@ describe('creating a profile', () => {
     assert.equal(own.oauthAccount, undefined);
     assert.deepEqual(own.mcpServers, { github: { command: 'gh-mcp' } });
     assert.equal(readIdentity(path.join(dir, '.claude.json')).signedIn, false);
-    assert.equal((fs.statSync(path.join(dir, '.claude.json')).mode & 0o777).toString(8), '600');
+    // Windows has no POSIX permission bits (it always reports 666), so only check them elsewhere.
+    if (process.platform !== 'win32') {
+      assert.equal((fs.statSync(path.join(dir, '.claude.json')).mode & 0o777).toString(8), '600');
+    }
 
     // ~/.claude only gained empty shared folders (recorded for uninstall); existing files untouched.
     const after = snapshot(mainConfigDir());
@@ -191,9 +194,9 @@ describe('doctor repairs', () => {
 });
 
 describe('removing data never follows links', () => {
-  it('refuses to delete outside ~/.claude-switchboard', () => {
+  it('refuses to delete outside ~/.clauduo', () => {
     assert.throws(() => safeRemove(mainConfigDir()), /Refusing/);
-    assert.throws(() => safeRemove(path.join(switchboardRoot(), '..', '.claude')), /Refusing/);
+    assert.throws(() => safeRemove(path.join(clauduoRoot(), '..', '.claude')), /Refusing/);
   });
 
   it('deleting a profile keeps every conversation and setting', async () => {
@@ -224,7 +227,7 @@ describe('full revert (uninstall)', () => {
     createProfile('Work', 'charts.blue');
     createProfile('Client', 'charts.green');
     await revertAll(noop);
-    assert.ok(!fs.existsSync(switchboardRoot()));
+    assert.ok(!fs.existsSync(clauduoRoot()));
     assert.deepEqual(snapshot(mainConfigDir()), before);
     assert.equal(fs.readFileSync(mainGlobalJson(), 'utf8'), beforeJson);
   });
@@ -287,16 +290,16 @@ describe('choosing the account for a window', () => {
 
 describe('Keychain naming and CLI command', () => {
   it('matches Claude Code: sha256 of the NFC config dir, first 8 hex chars', () => {
-    const dir = '/Users/me/.claude-switchboard/profiles/work';
+    const dir = '/Users/me/.clauduo/profiles/work';
     const h = crypto.createHash('sha256').update(dir).digest('hex').slice(0, 8);
     assert.equal(configDirHash(dir), h);
     assert.deepEqual(keychainServices(dir), [`Claude Code-credentials-${h}`, `Claude Code-${h}`]);
   });
 
   it('quotes the profile folder for each shell', () => {
-    const p = { configDir: "/Users/o'neil/.claude-switchboard/profiles/work" };
-    assert.equal(cliCommand(p, '/bin/zsh'), `env CLAUDE_CONFIG_DIR='/Users/o'\\''neil/.claude-switchboard/profiles/work' claude`);
-    assert.equal(cliCommand(p, 'pwsh.exe'), `$env:CLAUDE_CONFIG_DIR='/Users/o''neil/.claude-switchboard/profiles/work'; claude`);
+    const p = { configDir: "/Users/o'neil/.clauduo/profiles/work" };
+    assert.equal(cliCommand(p, '/bin/zsh'), `env CLAUDE_CONFIG_DIR='/Users/o'\\''neil/.clauduo/profiles/work' claude`);
+    assert.equal(cliCommand(p, 'pwsh.exe'), `$env:CLAUDE_CONFIG_DIR='/Users/o''neil/.clauduo/profiles/work'; claude`);
     assert.equal(cliCommand({}, '/bin/bash'), 'env -u CLAUDE_CONFIG_DIR claude');
   });
 });

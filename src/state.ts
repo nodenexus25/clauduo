@@ -7,7 +7,7 @@ import { readRegistry, Registry } from './core/registry';
 import { Resolution, resolveProfile } from './core/resolver';
 
 export const CLAUDE_EXTENSION_ID = 'anthropic.claude-code';
-const WINDOW_CHOICE_KEY = 'claudeSwitchboard.profileId';
+const WINDOW_CHOICE_KEY = 'clauduo.profileId';
 const ENV = 'CLAUDE_CONFIG_DIR';
 
 /** The environment this extension host was started with, captured before we change anything. */
@@ -25,7 +25,7 @@ export interface Profile {
   displayDir: string;
 }
 
-export class SwitchboardState implements vscode.Disposable {
+export class ClauduoState implements vscode.Disposable {
   private registry: Registry = readRegistry();
   private _resolution!: Resolution;
   private readonly changed = new vscode.EventEmitter<void>();

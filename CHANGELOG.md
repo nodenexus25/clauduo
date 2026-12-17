@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Clauduo**: first version under the new name, by Yuvraj Singh Rawal. Built on Claude Switchboard 0.3.1 by Hanif Mianjee (MIT).
+- New IDs: commands and settings are `clauduo.*`, and data lives in `~/.clauduo`, so Clauduo never clashes with Claude Switchboard.
+
+_Versions 0.3.1 and earlier below were released as Claude Switchboard by Hanif Mianjee._
+
 ## 0.3.1 — 2026-12-11
 
 - **Sidebar is a flat native list again**, like 0.2.0. The 0.3.0 card view was too wide and could scroll sideways, so it's gone. Nothing expands: this window's account comes first, then the other accounts and **Add account**. Each row shows its icon, name and short email; hover it for full details.

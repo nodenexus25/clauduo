@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { shortEmail } from '../core/identity';
 import { homeDir } from '../core/paths';
-import { Profile, SwitchboardState } from '../state';
+import { Profile, ClauduoState } from '../state';
 
 export type Node = { type: 'profile'; profile: Profile } | { type: 'add' };
 
@@ -20,7 +20,7 @@ export class ProfilesTree implements vscode.TreeDataProvider<Node> {
   private readonly emitter = new vscode.EventEmitter<Node | undefined>();
   readonly onDidChangeTreeData = this.emitter.event;
 
-  constructor(private readonly state: SwitchboardState) {}
+  constructor(private readonly state: ClauduoState) {}
 
   refresh(): void {
     this.emitter.fire(undefined);
@@ -41,7 +41,7 @@ export class ProfilesTree implements vscode.TreeDataProvider<Node> {
     if (node.type === 'add') {
       const item = new vscode.TreeItem(this.state.profiles().length > 1 ? 'Add account…' : 'Add your second Claude account…');
       item.iconPath = new vscode.ThemeIcon('add');
-      item.command = { command: 'claudeSwitchboard.add', title: 'Add Account' };
+      item.command = { command: 'clauduo.add', title: 'Add Account' };
       item.contextValue = 'add';
       return item;
     }
@@ -60,7 +60,7 @@ export class ProfilesTree implements vscode.TreeDataProvider<Node> {
     // Lets AccountDecorations tint the name and add the ✓ / ★ / ! mark at the row's end.
     item.resourceUri = accountUri(p.id);
     item.description = id.signedIn ? shortEmail(id.email) ?? 'signed in' : 'not signed in';
-    item.command = { command: 'claudeSwitchboard.moreActions', title: 'Account Actions', arguments: [p.id] };
+    item.command = { command: 'clauduo.moreActions', title: 'Account Actions', arguments: [p.id] };
 
     const md = new vscode.MarkdownString(undefined, true);
     md.supportThemeIcons = true;
@@ -91,7 +91,7 @@ function tildify(p: string): string {
 // ---------------------------------------------------------------------------
 // Row decorations, the same mechanism as the Git "M" letters in the Explorer.
 
-const SCHEME = 'claude-switchboard';
+const SCHEME = 'clauduo';
 
 export function accountUri(id: string): vscode.Uri {
   return vscode.Uri.from({ scheme: SCHEME, path: `/account/${id}` });
@@ -101,13 +101,13 @@ export function accountUri(id: string): vscode.Uri {
  * Tints account names and adds a one/two-letter mark at the end of each row:
  *   ✓ this window (name in the account's colour) · ★ default for new windows ·
  *   ! not signed in (name in the warning colour).
- * Only applies to our own `claude-switchboard:` URIs, so files are never affected.
+ * Only applies to our own `clauduo:` URIs, so files are never affected.
  */
 export class AccountDecorations implements vscode.FileDecorationProvider {
   private readonly emitter = new vscode.EventEmitter<undefined>();
   readonly onDidChangeFileDecorations = this.emitter.event;
 
-  constructor(private readonly state: SwitchboardState) {}
+  constructor(private readonly state: ClauduoState) {}
 
   refresh(): void {
     this.emitter.fire(undefined);
@@ -132,7 +132,7 @@ export class AccountDecorations implements vscode.FileDecorationProvider {
 }
 
 /** Activity-bar count of accounts that still need a sign-in, like Source Control's change count. */
-export function attentionBadge(state: SwitchboardState): vscode.ViewBadge | undefined {
+export function attentionBadge(state: ClauduoState): vscode.ViewBadge | undefined {
   const waiting = state.profiles().filter((p) => !state.identity(p).signedIn);
   if (!waiting.length) return undefined;
   const names = waiting.map((p) => p.name).join(', ');
@@ -140,10 +140,10 @@ export function attentionBadge(state: SwitchboardState): vscode.ViewBadge | unde
 }
 
 /** One quiet line above the list, only when this window's account needs attention. */
-export function viewMessage(state: SwitchboardState): string | undefined {
+export function viewMessage(state: ClauduoState): string | undefined {
   const active = state.active;
   if (!active) return 'This window uses a CLAUDE_CONFIG_DIR set outside VS Code. Pick an account to override it.';
   if (!state.identity(active).signedIn) return `"${active.name}" is used here but isn't signed in yet. Hover it and click Sign in.`;
-  if (state.claudeStartedFirst) return 'Claude Code started before Switchboard here. Reload the window to be sure it uses this account.';
+  if (state.claudeStartedFirst) return 'Claude Code started before Clauduo here. Reload the window to be sure it uses this account.';
   return undefined;
 }

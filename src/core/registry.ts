@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { DEFAULT_PROFILE_ID, PROFILE_ID_RE, registryFile, switchboardRoot } from './paths';
+import { DEFAULT_PROFILE_ID, PROFILE_ID_RE, registryFile, clauduoRoot } from './paths';
 
 export interface ProfileMeta {
   id: string;
@@ -119,7 +119,7 @@ export function readRegistry(): Registry {
 
 /** Atomic write (temp file + rename) so concurrent windows never see half a file. */
 export function writeRegistry(reg: Registry): void {
-  fs.mkdirSync(switchboardRoot(), { recursive: true, mode: 0o700 });
+  fs.mkdirSync(clauduoRoot(), { recursive: true, mode: 0o700 });
   const file = registryFile();
   const tmp = path.join(path.dirname(file), `.profiles.${process.pid}.${Date.now()}.tmp`);
   fs.writeFileSync(tmp, JSON.stringify(reg, null, 2) + '\n', { mode: 0o600 });
