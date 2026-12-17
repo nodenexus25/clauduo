@@ -17,13 +17,13 @@
   "pricing": "Free",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mangalayan/clauduo.git"
+    "url": "https://github.com/nodenexus25/clauduo.git"
   },
-  "homepage": "https://mangalayan.github.io/clauduo/",
+  "homepage": "https://nodenexus25.github.io/clauduo/",
   "bugs": {
-    "url": "https://github.com/mangalayan/clauduo/issues"
+    "url": "https://github.com/nodenexus25/clauduo/issues"
   },
-  "qna": "https://github.com/mangalayan/clauduo/issues",
+  "qna": "https://github.com/nodenexus25/clauduo/issues",
   "engines": {
     "vscode": "^1.90.0"
   },

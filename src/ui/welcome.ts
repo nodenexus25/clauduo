@@ -7,8 +7,8 @@ import { majorMinor, notesBetween } from '../whatsNew';
 const LAST_VERSION_KEY = 'clauduo.lastVersion';
 const HIDE_UPDATES_KEY = 'clauduo.hideWhatsNew';
 
-const REPO = 'https://github.com/mangalayan/clauduo';
-const SITE = 'https://mangalayan.github.io/clauduo/';
+const REPO = 'https://github.com/nodenexus25/clauduo';
+const SITE = 'https://nodenexus25.github.io/clauduo/';
 /** The only external links the page may open. */
 const LINKS: Record<string, string> = {
   site: SITE,

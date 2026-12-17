@@ -9,10 +9,10 @@
 
 ## Links
 
-- [Website](https://mangalayan.github.io/clauduo/)
-- [How to use multiple Claude Code accounts in VS Code (guide)](https://mangalayan.github.io/clauduo/multiple-claude-code-accounts.html)
+- [Website](https://nodenexus25.github.io/clauduo/)
+- [How to use multiple Claude Code accounts in VS Code (guide)](https://nodenexus25.github.io/clauduo/multiple-claude-code-accounts.html)
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo)
 - [Open VSX](https://open-vsx.org/extension/mangalayan/clauduo)
-- [Source code and README](https://github.com/mangalayan/clauduo)
-- [User guide](https://github.com/mangalayan/clauduo/blob/main/docs/USER_GUIDE.md)
-- [How it works](https://github.com/mangalayan/clauduo/blob/main/docs/HOW_IT_WORKS.md)
+- [Source code and README](https://github.com/nodenexus25/clauduo)
+- [User guide](https://github.com/nodenexus25/clauduo/blob/main/docs/USER_GUIDE.md)
+- [How it works](https://github.com/nodenexus25/clauduo/blob/main/docs/HOW_IT_WORKS.md)

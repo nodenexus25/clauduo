@@ -2,7 +2,7 @@
 
 VS Code extension (TypeScript, built with `tsc`, **no runtime dependencies**) that gives each VS Code window its own Claude Code account while every account shares one conversation history. Open source (MIT). Unofficial: not affiliated with Anthropic.
 
-Repo: <https://github.com/mangalayan/clauduo> · Site: <https://mangalayan.github.io/clauduo/> (GitHub Pages from `docs/`)
+Repo: <https://github.com/nodenexus25/clauduo> · Site: <https://nodenexus25.github.io/clauduo/> (GitHub Pages from `docs/`)
 
 Owner: Mangalayan. Clauduo is a fork of [Claude Switchboard](https://github.com/hanif-mianjee/claude-switchboard) 0.3.1 by Hanif Mianjee (MIT). Keep his copyright line in LICENSE and the Credits section in README.
 

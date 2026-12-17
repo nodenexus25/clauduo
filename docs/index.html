@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multiple Claude Code Accounts in VS Code · Clauduo</title>
 <meta name="description" content="Use multiple Claude Code accounts in VS Code at once. Switch between work and personal accounts without logging out, with one shared chat history. Free, open source.">
-<link rel="canonical" href="https://mangalayan.github.io/clauduo/">
+<link rel="canonical" href="https://nodenexus25.github.io/clauduo/">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="alternate icon" type="image/png" href="img/icon-256.png">
 <link rel="apple-touch-icon" href="img/icon-256.png">
 <meta property="og:title" content="Multiple Claude Code accounts in VS Code, side by side · Clauduo">
 <meta property="og:description" content="Switch between work and personal Claude Code accounts without logging out. One account per VS Code window, one shared conversation history, nothing of Claude’s touched.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mangalayan.github.io/clauduo/img/og-1280x640.png">
+<meta property="og:image" content="https://nodenexus25.github.io/clauduo/img/og-1280x640.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Clauduo: two VS Code windows, each signed in to a different Claude account">
-<meta property="og:url" content="https://mangalayan.github.io/clauduo/">
+<meta property="og:url" content="https://nodenexus25.github.io/clauduo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Multiple Claude Code accounts in VS Code · Clauduo">
 <meta name="twitter:description" content="Switch between work and personal Claude Code accounts without logging out. Free and open source.">
-<meta name="twitter:image" content="https://mangalayan.github.io/clauduo/img/og-1280x640.png">
+<meta name="twitter:image" content="https://nodenexus25.github.io/clauduo/img/og-1280x640.png">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0909">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clauduo","applicationCategory":"DeveloperApplication","applicationSubCategory":"Visual Studio Code extension","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source VS Code extension to use multiple Claude Code accounts at the same time: one account per VS Code window, switch between work and personal accounts without logging out, one shared conversation history.","url":"https://mangalayan.github.io/clauduo/","downloadUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","codeRepository":"https://github.com/mangalayan/clauduo","softwareRequirements":"Visual Studio Code 1.90+ (or Cursor, VSCodium, Windsurf) with the Claude Code extension","installUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","screenshot":"https://mangalayan.github.io/clauduo/img/screenshot-1-two-windows.png","image":"https://mangalayan.github.io/clauduo/img/og-1280x640.png","author":{"@type":"Person","name":"Mangalayan","url":"https://github.com/mangalayan"},"sameAs":["https://github.com/mangalayan/clauduo","https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","https://open-vsx.org/extension/mangalayan/clauduo"],"keywords":"Claude Code multiple accounts, switch Claude Code account, Claude Code account switcher, Claude Code profiles, work and personal Claude account, CLAUDE_CONFIG_DIR, VS Code extension","featureList":["One Claude Code account per VS Code window","Switch accounts without logging out","Shared conversation history across accounts","Default account for new windows and per-folder rules","Terminals follow the window's account","Never reads or swaps tokens; clean uninstall"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clauduo","applicationCategory":"DeveloperApplication","applicationSubCategory":"Visual Studio Code extension","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source VS Code extension to use multiple Claude Code accounts at the same time: one account per VS Code window, switch between work and personal accounts without logging out, one shared conversation history.","url":"https://nodenexus25.github.io/clauduo/","downloadUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","codeRepository":"https://github.com/nodenexus25/clauduo","softwareRequirements":"Visual Studio Code 1.90+ (or Cursor, VSCodium, Windsurf) with the Claude Code extension","installUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","screenshot":"https://nodenexus25.github.io/clauduo/img/screenshot-1-two-windows.png","image":"https://nodenexus25.github.io/clauduo/img/og-1280x640.png","author":{"@type":"Person","name":"Mangalayan","url":"https://github.com/nodenexus25"},"sameAs":["https://github.com/nodenexus25/clauduo","https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","https://open-vsx.org/extension/mangalayan/clauduo"],"keywords":"Claude Code multiple accounts, switch Claude Code account, Claude Code account switcher, Claude Code profiles, work and personal Claude account, CLAUDE_CONFIG_DIR, VS Code extension","featureList":["One Claude Code account per VS Code window","Switch accounts without logging out","Shared conversation history across accounts","Default account for new windows and per-folder rules","Terminals follow the window's account","Never reads or swaps tokens; clean uninstall"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use two Claude Code accounts at the same time in VS Code?","acceptedAnswer":{"@type":"Answer","text":"Install Clauduo, add your second account, and sign in once. Then open a second VS Code window on that account with Open in New Window as…. Each window runs Claude Code with its own account, so both can chat at once."}},{"@type":"Question","name":"How do I switch Claude Code accounts without logging out?","acceptedAnswer":{"@type":"Answer","text":"Click the account in the status bar (or press ⌘⌥⇧C / Ctrl+Alt+Shift+C) and pick another one. Each account stays signed in, so there is no /logout, /login or browser round-trip. Only that window’s extensions restart for a second."}},{"@type":"Question","name":"Why doesn’t CLAUDE_CONFIG_DIR work with the Claude Code VS Code extension?","acceptedAnswer":{"@type":"Answer","text":"The Claude Code panel inherits the environment of the VS Code window, not your terminal, so a variable set in your shell doesn’t reach it, and the claudeCode.environmentVariables setting applies to every window. Clauduo sets CLAUDE_CONFIG_DIR for each window before Claude Code starts. Read the full guide."}},{"@type":"Question","name":"Can I keep a work account and a personal account (Pro, Max, Team, Enterprise)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any accounts you can sign in to with Claude Code work: for example a personal Pro or Max plan in one window and a Team or Enterprise seat in another. Use each account within its plan’s terms."}},{"@type":"Question","name":"Is this an official Anthropic extension?","acceptedAnswer":{"@type":"Answer","text":"No. Clauduo is an independent, open-source project. It is not affiliated with or endorsed by Anthropic. It works alongside the official Claude Code extension without modifying it."}},{"@type":"Question","name":"Will I lose any conversations?","acceptedAnswer":{"@type":"Answer","text":"No. Every account shares ~/.claude/projects, so all conversations appear in every account and can be resumed from any of them. Deleting an account or uninstalling keeps them too, and Doctor merges back anything that ever ended up outside the shared folder, without overwriting."}},{"@type":"Question","name":"Does it read or store my tokens?","acceptedAnswer":{"@type":"Answer","text":"Never. Sign-in is Claude Code’s own. Claude Code stores each account’s login itself (in the macOS Keychain, or a file in that account’s folder on Linux and Windows). Clauduo only checks whether a login exists, and deletes it when you delete that account."}},{"@type":"Question","name":"What happens when I uninstall?","acceptedAnswer":{"@type":"Answer","text":"It removes the extra accounts’ folders and logins, removes empty folders it created, and deletes ~/.clauduo. Your Default account, ~/.claude, ~/.claude.json and every conversation stay exactly as they were. You can also do this any time with Remove All Clauduo Data…."}},{"@type":"Question","name":"Does switching restart anything?","acceptedAnswer":{"@type":"Answer","text":"Switching restarts the extensions in that window only (about a second), so Claude Code picks up the new account. Open editors stay, and other windows are not affected. A reply that is streaming at that moment is interrupted, and Claude Code offers to continue it."}},{"@type":"Question","name":"Does it work in Cursor, VSCodium or Windsurf?","acceptedAnswer":{"@type":"Answer","text":"It is published on Open VSX for editors that use it. It needs the Claude Code extension in the same editor, because it works by setting Claude Code’s config folder per window."}},{"@type":"Question","name":"Remote SSH, WSL or Dev Containers?","acceptedAnswer":{"@type":"Answer","text":"Clauduo runs where Claude Code runs. In a remote window, accounts and logins live on the remote machine, so add and sign in to them there."}},{"@type":"Question","name":"Does it work on Windows and Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. On Windows, folders are shared with junctions (no admin rights needed). Sharing individual files needs Developer Mode; without it, conversations are still shared and Doctor tells you which files aren’t."}}]}
@@ -378,7 +378,7 @@
   <a class="lk" href="#install">Install</a>
   <a class="lk" href="#faq">FAQ</a>
   <a class="lk" href="multiple-claude-code-accounts.html">Guide</a>
-  <a class="gh" href="https://github.com/mangalayan/clauduo" target="_blank" rel="noopener">
+  <a class="gh" href="https://github.com/nodenexus25/clauduo" target="_blank" rel="noopener">
     <svg width="15" height="15" aria-hidden="true"><use href="#i-gh"/></svg><span>GitHub</span>
   </a>
 </div></nav>
@@ -393,7 +393,7 @@
       <svg width="17" height="17" aria-hidden="true"><use href="#i-dl"/></svg>Install for VS Code
     </a>
     <a class="btn vio" href="https://open-vsx.org/extension/mangalayan/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a>
-    <a class="btn ghost" href="https://github.com/mangalayan/clauduo" target="_blank" rel="noopener">
+    <a class="btn ghost" href="https://github.com/nodenexus25/clauduo" target="_blank" rel="noopener">
       <svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub
     </a>
   </div>
@@ -504,7 +504,7 @@
   <figure class="figure reveal">
     <img class="shot" src="img/screenshot-6-how-it-works.png" width="1280" height="800" loading="lazy" decoding="async"
       alt="Diagram: two VS Code windows each set a different CLAUDE_CONFIG_DIR, each account folder holds its own login, and both link to the shared ~/.claude conversation history.">
-    <figcaption>Two windows, two logins, one history. <a href="https://github.com/mangalayan/clauduo/blob/main/docs/HOW_IT_WORKS.md" target="_blank" rel="noopener">Read the full design →</a></figcaption>
+    <figcaption>Two windows, two logins, one history. <a href="https://github.com/nodenexus25/clauduo/blob/main/docs/HOW_IT_WORKS.md" target="_blank" rel="noopener">Read the full design →</a></figcaption>
   </figure>
 </div></section>
 
@@ -555,7 +555,7 @@
         <li><svg width="15" height="15" aria-hidden="true"><use href="#i-check"/></svg><div>Deletes nothing outside <code>~/.clauduo</code>. <span>Links are never followed.</span></div></li>
         <li><svg width="15" height="15" aria-hidden="true"><use href="#i-check"/></svg><div>No workspace can change its behaviour. <span>All settings are user-level.</span></div></li>
       </ul>
-      <p class="more"><a href="https://github.com/mangalayan/clauduo/blob/main/SECURITY.md" target="_blank" rel="noopener">Read the security model →</a></p>
+      <p class="more"><a href="https://github.com/nodenexus25/clauduo/blob/main/SECURITY.md" target="_blank" rel="noopener">Read the security model →</a></p>
     </div>
     <div class="cmp reveal">
       <table>
@@ -589,9 +589,9 @@
     <div class="card reveal"><h3>From a VSIX file</h3><div class="for">Any VS Code–based editor</div>
       <p>Download the <code>.vsix</code> from GitHub Releases (or build it yourself) and install it from the command line.</p>
       <pre>code --install-extension clauduo-&lt;version&gt;.vsix</pre>
-      <a class="btn ghost" href="https://github.com/mangalayan/clauduo/releases" target="_blank" rel="noopener">GitHub Releases</a></div>
+      <a class="btn ghost" href="https://github.com/nodenexus25/clauduo/releases" target="_blank" rel="noopener">GitHub Releases</a></div>
   </div>
-  <p class="tip reveal">Then run <kbd>Clauduo: Add Account…</kbd> or press <kbd>⌘⌥⇧C</kbd> (<kbd>Ctrl+Alt+Shift+C</kbd>). New to it? Read the <a href="https://github.com/mangalayan/clauduo/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">user guide</a>.</p>
+  <p class="tip reveal">Then run <kbd>Clauduo: Add Account…</kbd> or press <kbd>⌘⌥⇧C</kbd> (<kbd>Ctrl+Alt+Shift+C</kbd>). New to it? Read the <a href="https://github.com/nodenexus25/clauduo/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">user guide</a>.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -611,7 +611,7 @@
     <details><summary>Remote SSH, WSL or Dev Containers?</summary><div class="a"><p>Clauduo runs where Claude Code runs. In a remote window, accounts and logins live on the remote machine, so add and sign in to them there.</p></div></details>
     <details><summary>Does it work on Windows and Linux?</summary><div class="a"><p>Yes. On Windows, folders are shared with junctions (no admin rights needed). Sharing individual files needs Developer Mode; without it, conversations are still shared and Doctor tells you which files aren’t.</p></div></details>
   </div>
-  <p class="tip reveal">More answers in <a href="https://github.com/mangalayan/clauduo/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener">troubleshooting</a>.</p>
+  <p class="tip reveal">More answers in <a href="https://github.com/nodenexus25/clauduo/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener">troubleshooting</a>.</p>
 </div></section>
 
 <section class="final"><div class="wrap reveal">
@@ -621,9 +621,9 @@
     <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo" target="_blank" rel="noopener">
       <svg width="17" height="17" aria-hidden="true"><use href="#i-dl"/></svg>Install for VS Code
     </a>
-    <a class="btn ghost" href="https://github.com/mangalayan/clauduo" target="_blank" rel="noopener">Star on GitHub</a>
+    <a class="btn ghost" href="https://github.com/nodenexus25/clauduo" target="_blank" rel="noopener">Star on GitHub</a>
   </div>
-  <p style="margin:26px auto 0;max-width:480px;color:var(--faint);font-size:14px">Found a bug or have an idea? <a href="https://github.com/mangalayan/clauduo/issues" target="_blank" rel="noopener">Open an issue</a>. Contributions are welcome.</p>
+  <p style="margin:26px auto 0;max-width:480px;color:var(--faint);font-size:14px">Found a bug or have an idea? <a href="https://github.com/nodenexus25/clauduo/issues" target="_blank" rel="noopener">Open an issue</a>. Contributions are welcome.</p>
 </div></section>
 </main>
 
@@ -633,10 +633,10 @@
       <span class="brandline"><svg width="24" height="24" aria-hidden="true"><use href="#logo"/></svg>Clauduo <span class="ver">v1.0.0</span></span>
       <span class="sp"></span>
       <a href="https://mangalayan.com" target="_blank" rel="noopener">Mangalayan</a>
-      <a href="https://github.com/mangalayan/clauduo" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/mangalayan/clauduo/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">User guide</a>
-      <a href="https://github.com/mangalayan/clauduo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
-      <a href="https://github.com/mangalayan/clauduo/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/nodenexus25/clauduo" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/nodenexus25/clauduo/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">User guide</a>
+      <a href="https://github.com/nodenexus25/clauduo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+      <a href="https://github.com/nodenexus25/clauduo/issues" target="_blank" rel="noopener">Issues</a>
       <a href="multiple-claude-code-accounts.html">Multiple accounts guide</a>
       <a href="privacy.html">Privacy</a>
     </div>
