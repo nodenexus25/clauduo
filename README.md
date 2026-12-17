@@ -37,7 +37,7 @@ Clauduo fixes both. It gives **each VS Code window its own Claude Code account**
 
 ## Quick start
 
-1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-0.3.1.vsix` with a file from [Releases](https://github.com/mangalayan/clauduo/releases).
+1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-1.0.0.vsix` with a file from [Releases](https://github.com/mangalayan/clauduo/releases).
 2. A welcome page opens. Click **Add account…** and pick a name, colour and icon.
 3. Choose **Use it in this window and sign in**. Claude Code shows its own sign-in screen.
 4. Open another window on your other account with **Open in New Window as…**. Both run side by side.
