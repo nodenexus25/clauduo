@@ -6,7 +6,7 @@ Repo: <https://github.com/mangalayan/clauduo> · Site: <https://mangalayan.githu
 
 Owner: Mangalayan. Clauduo is a fork of [Claude Switchboard](https://github.com/hanif-mianjee/claude-switchboard) 0.3.1 by Hanif Mianjee (MIT). Keep his copyright line in LICENSE and the Credits section in README.
 
-The Marketplace publisher ID is `mangalayan` (extension ID `mangalayan.clauduo`); create it at marketplace.visualstudio.com/manage. GitHub: `mangalayan/clauduo` (the repo may not exist yet).
+The Marketplace publisher ID is `Mangalayan` with a capital M (extension ID `Mangalayan.clauduo`; VS Code treats IDs case-insensitively, so lowercase links still work); create it at marketplace.visualstudio.com/manage. GitHub: `mangalayan/clauduo` (the repo may not exist yet).
 
 ## Repo rules (from the owner, always apply)
 
