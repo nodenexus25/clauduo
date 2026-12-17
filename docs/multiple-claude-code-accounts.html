@@ -15,20 +15,20 @@
 <meta property="og:image" content="https://your-github-username.github.io/clauduo/img/og-1280x640.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0A0E1A">
+<meta name="theme-color" content="#0B0909">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"How to use multiple Claude Code accounts in VS Code","description":"Three ways to use more than one Claude Code account at once, with pros, cons and setup.","author":{"@type":"Person","name":"Yuvraj Singh Rawal"},"datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html","image":"https://your-github-username.github.io/clauduo/img/og-1280x640.png","about":["Claude Code","Visual Studio Code","CLAUDE_CONFIG_DIR"]}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How to use multiple Claude Code accounts in VS Code","description":"Three ways to use more than one Claude Code account at once, with pros, cons and setup.","author":{"@type":"Person","name":"Mangalayan"},"datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html","image":"https://your-github-username.github.io/clauduo/img/og-1280x640.png","about":["Claude Code","Visual Studio Code","CLAUDE_CONFIG_DIR"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I be signed in to two Claude Code accounts at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code keeps one login per configuration folder, chosen with the CLAUDE_CONFIG_DIR environment variable. Two terminals, or two VS Code windows with Clauduo, can each use a different folder and therefore a different account at the same time."}},{"@type":"Question","name":"How do I switch Claude Code accounts without logging out?","acceptedAnswer":{"@type":"Answer","text":"Give each account its own configuration folder instead of running /logout and /login. In a terminal, start Claude Code with CLAUDE_CONFIG_DIR pointing at that account\u2019s folder. In VS Code, Clauduo does this per window and lets you switch from the status bar."}},{"@type":"Question","name":"Why doesn\u2019t CLAUDE_CONFIG_DIR in my terminal change the account in the VS Code extension?","acceptedAnswer":{"@type":"Answer","text":"The Claude Code panel in VS Code doesn\u2019t run in your terminal. It inherits the environment of the VS Code window\u2019s extension host, so variables set in your shell profile or terminal settings don\u2019t reach it. The claudeCode.environmentVariables setting does reach it, but it is machine-wide, so every window gets the same account."}},{"@type":"Question","name":"Do I lose my conversation history when I use a second account?","acceptedAnswer":{"@type":"Answer","text":"With plain CLAUDE_CONFIG_DIR folders, each account has its own history, so earlier chats seem to disappear when you switch. Clauduo links the conversation folders back to ~/.claude, so every account sees and can resume the same history."}}]}
 </script>
 <style>
   :root{
-    --bg:#0A0E1A; --card:#131A2E; --card2:#0E1426; --border:rgba(148,163,184,.14); --border2:rgba(148,163,184,.22);
-    --ink:#F8FAFC; --sub:#94A3B8; --faint:#64748B; --amber:#F5A524; --amber2:#FBBF4D; --violet:#A78BFA; --teal:#2DD4BF;
+    --bg:#0B0909; --card:#1A1514; --card2:#110D0C; --border:rgba(179,169,163,.14); --border2:rgba(179,169,163,.22);
+    --ink:#FAF7F5; --sub:#B3A9A3; --faint:#857A74; --amber:#E54559; --amber2:#F07383; --violet:#CAD5E2; --teal:#2DD4BF;
     --head:'Space Grotesk',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -52,7 +52,7 @@
   h2::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--violet));flex:none}
   p,li{color:var(--sub)}
   p b,li b{color:var(--ink)}
-  code{font-family:var(--mono);font-size:.86em;background:rgba(148,163,184,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
+  code{font-family:var(--mono);font-size:.86em;background:rgba(179,169,163,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
   .updated{font-family:var(--mono);font-size:13px;color:var(--faint)}
   .tldr{background:linear-gradient(180deg,rgba(45,212,191,.07),transparent 80%),var(--card);
     border:1px solid rgba(45,212,191,.25);border-radius:14px;padding:20px 22px;font-size:16.5px;color:var(--sub);margin-top:24px}
@@ -64,7 +64,7 @@
   td b{color:var(--ink)} .ok{color:var(--teal)} .no{color:#F87171}
   .tablewrap{overflow-x:auto}
   h3{font-family:var(--head);font-size:16.5px;margin:1.6em 0 .3em;color:var(--ink)}
-  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#1A1203;font-weight:700;padding:11px 20px;border-radius:10px;margin:8px 10px 0 0}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#1A0306;font-weight:700;padding:11px 20px;border-radius:10px;margin:8px 10px 0 0}
   .cta:hover{text-decoration:none;background:var(--amber2)}
   .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--border2);font-weight:600}
   .note{border-left:3px solid var(--violet);padding:4px 0 4px 14px;color:var(--sub)}
@@ -76,19 +76,17 @@
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html" aria-label="Clauduo home">
-      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
-        <defs>
-          <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2340"/><stop offset="1" stop-color="#0A0E1A"/></linearGradient>
-          <linearGradient id="pkn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5A524"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
-        </defs>
-        <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#pbg)"/>
-        <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
-        <rect x="20" y="49" width="88" height="38" rx="19" fill="#0A0E1A" stroke="#33405F" stroke-width="3"/>
-        <circle cx="39" cy="68" r="6" fill="#33405F"/>
-        <circle cx="89" cy="68" r="13.5" fill="url(#pkn)"/>
-        <path d="M36 17 Q36 31 50 31 Q36 31 36 45 Q36 31 22 31 Q36 31 36 17 Z" fill="#F5A524"/>
-        <path d="M94 93 Q94 103 104 103 Q94 103 94 113 Q94 103 84 103 Q94 103 94 93 Z" fill="#A78BFA"/>
-      </svg>
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><rect x="2" y="2" width="124" height="124" rx="28" fill="#0B0909"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <g fill="none" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M32 22 H72 Q82 22 82 32 V56 Q82 66 72 66 H46 L28 82 V66 Q20 66 20 56 V32 Q20 22 32 22 Z" stroke="#D50C18"/>
+    <path d="M94 48 H54 Q44 48 44 58 V82 Q44 92 54 92 H80 L98 108 V92 Q106 92 106 82 V58 Q106 48 94 48 Z" stroke="#CAD5E2" fill="#0B0909"/>
+  </g>
+  <circle cx="28" cy="90" r="5.5" fill="#D50C18"/>
+  <circle cx="98" cy="116" r="5.5" fill="#CAD5E2"/>
+  <circle cx="62" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="75" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="88" cy="70" r="4.5" fill="#E54559"/></svg>
       <b>Clauduo</b>
     </a>
   </div>
@@ -128,7 +126,7 @@ alias claude-personal='claude'          # the default ~/.claude</pre>
     <li><b>Terminals follow the window</b>, so the <code>claude</code> CLI in an integrated terminal uses the same account as the panel.</li>
     <li><b>Clean uninstall:</b> removes the extra accounts and their logins, and never touches your original <code>~/.claude</code> or conversations.</li>
   </ul>
-  <p><a class="cta" href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo" target="_blank" rel="noopener">Install for VS Code</a><a class="cta ghost" href="https://open-vsx.org/extension/your-publisher-id/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a></p>
+  <p><a class="cta" href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo" target="_blank" rel="noopener">Install for VS Code</a><a class="cta ghost" href="https://open-vsx.org/extension/mangalayan/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a></p>
 
   <h2>Comparison</h2>
   <div class="tablewrap"><table>
@@ -154,7 +152,7 @@ alias claude-personal='claude'          # the default ~/.claude</pre>
 
   <p class="note">Clauduo is unofficial and not affiliated with Anthropic. Use each account within its plan’s terms.</p>
   </main>
-  <footer>Open source · MIT · © 2026 Yuvraj Singh Rawal · <a href="index.html">Clauduo</a> · <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Source code</a> · <a href="privacy.html">Privacy</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
+  <footer>Open source · MIT · © 2026 Mangalayan · <a href="index.html">Clauduo</a> · <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Source code</a> · <a href="privacy.html">Privacy</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
 </div>
 </body>
 </html>

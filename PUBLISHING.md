@@ -11,8 +11,8 @@ Copy and paste the values below into each place.
 
 Repo: <https://github.com/your-github-username/clauduo>
 Website: <https://your-github-username.github.io/clauduo/>
-Marketplace (after the first publish): <https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo>
-Open VSX (after the first publish): <https://open-vsx.org/extension/your-publisher-id/clauduo>
+Marketplace (after the first publish): <https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo>
+Open VSX (after the first publish): <https://open-vsx.org/extension/mangalayan/clauduo>
 
 ---
 
@@ -62,18 +62,18 @@ npm install -g ovsx               # optional; scripts use npx otherwise
 ### Visual Studio Marketplace publisher
 
 1. Sign in at <https://marketplace.visualstudio.com/manage> with a Microsoft account.
-2. **Create publisher**, with ID `your-publisher-id` (must match `"publisher"` in `package.json`) and display name **Yuvraj Singh Rawal**.
+2. **Create publisher**, with ID `mangalayan` (must match `"publisher"` in `package.json`) and display name **Mangalayan**.
 3. Create a **Personal Access Token** in Azure DevOps (<https://dev.azure.com> → User settings → Personal access tokens):
    - **Organization:** *All accessible organizations*
    - **Scopes:** *Custom defined → Marketplace → **Manage***
    - **Expiry:** up to 1 year (put a reminder in your calendar)
-4. Run `npx vsce login your-publisher-id` and paste the token. It is stored in your OS keychain, not in the repo.
+4. Run `npx vsce login mangalayan` and paste the token. It is stored in your OS keychain, not in the repo.
 
 ### Open VSX publisher
 
 1. Sign in at <https://open-vsx.org> with GitHub, and sign the **Eclipse Publisher Agreement** (profile → *Publisher Agreement*).
 2. Create an access token (profile → *Access Tokens*).
-3. Create the namespace once: `npx ovsx create-namespace your-publisher-id -p <token>`.
+3. Create the namespace once: `npx ovsx create-namespace mangalayan -p <token>`.
 4. Keep the token in your password manager; pass it with `-p` or the `OVSX_PAT` environment variable. Never commit it.
 
 ---
@@ -162,7 +162,7 @@ npm run package
 OVSX_PAT=<token> npm run publish:ovsx
 ```
 
-Open VSX shows the same README, icon and changelog. A new extension may need a namespace-ownership claim: open an issue at <https://github.com/EclipseFdn/open-vsx.org> to get the verified badge for the `your-publisher-id` namespace.
+Open VSX shows the same README, icon and changelog. A new extension may need a namespace-ownership claim: open an issue at <https://github.com/EclipseFdn/open-vsx.org> to get the verified badge for the `mangalayan` namespace.
 
 ---
 
@@ -275,7 +275,7 @@ All screenshots use made-up data (`alex@personal.dev`, `alex@acme.dev`, "Acme").
 - The README, website footer, welcome page and promo images carry "Unofficial: not affiliated with or endorsed by Anthropic."
 - Never use Anthropic's logo, the Claude starburst or Anthropic's brand colours. Our brand is the amber/violet switch.
 
-**Risk to decide before the first public publish:** store reviewers and trademark owners generally accept a product named *for* another product (`Clauduo for Claude Code`) more readily than one *starting with* the trademark (`Clauduo`). If the Marketplace, Open VSX or Anthropic objects, rename the display name to **"Clauduo for Claude Code"**. The extension ID `your-publisher-id.clauduo` can stay, since IDs can't change after publishing anyway.
+**Risk to decide before the first public publish:** store reviewers and trademark owners generally accept a product named *for* another product (`Clauduo for Claude Code`) more readily than one *starting with* the trademark (`Clauduo`). If the Marketplace, Open VSX or Anthropic objects, rename the display name to **"Clauduo for Claude Code"**. The extension ID `mangalayan.clauduo` can stay, since IDs can't change after publishing anyway.
 
 ---
 

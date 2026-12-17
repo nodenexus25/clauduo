@@ -22,23 +22,23 @@
 <meta name="twitter:description" content="Switch between work and personal Claude Code accounts without logging out. Free and open source.">
 <meta name="twitter:image" content="https://your-github-username.github.io/clauduo/img/og-1280x640.png">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0A0E1A">
+<meta name="theme-color" content="#0B0909">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clauduo","applicationCategory":"DeveloperApplication","applicationSubCategory":"Visual Studio Code extension","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.1","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source VS Code extension to use multiple Claude Code accounts at the same time: one account per VS Code window, switch between work and personal accounts without logging out, one shared conversation history.","url":"https://your-github-username.github.io/clauduo/","downloadUrl":"https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo","codeRepository":"https://github.com/your-github-username/clauduo","softwareRequirements":"Visual Studio Code 1.90+ (or Cursor, VSCodium, Windsurf) with the Claude Code extension","installUrl":"https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo","screenshot":"https://your-github-username.github.io/clauduo/img/screenshot-1-two-windows.png","image":"https://your-github-username.github.io/clauduo/img/og-1280x640.png","author":{"@type":"Person","name":"Yuvraj Singh Rawal","url":"https://github.com/your-github-username"},"sameAs":["https://github.com/your-github-username/clauduo","https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo","https://open-vsx.org/extension/your-publisher-id/clauduo"],"keywords":"Claude Code multiple accounts, switch Claude Code account, Claude Code account switcher, Claude Code profiles, work and personal Claude account, CLAUDE_CONFIG_DIR, VS Code extension","featureList":["One Claude Code account per VS Code window","Switch accounts without logging out","Shared conversation history across accounts","Default account for new windows and per-folder rules","Terminals follow the window's account","Never reads or swaps tokens; clean uninstall"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clauduo","applicationCategory":"DeveloperApplication","applicationSubCategory":"Visual Studio Code extension","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.1","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, open-source VS Code extension to use multiple Claude Code accounts at the same time: one account per VS Code window, switch between work and personal accounts without logging out, one shared conversation history.","url":"https://your-github-username.github.io/clauduo/","downloadUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","codeRepository":"https://github.com/your-github-username/clauduo","softwareRequirements":"Visual Studio Code 1.90+ (or Cursor, VSCodium, Windsurf) with the Claude Code extension","installUrl":"https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","screenshot":"https://your-github-username.github.io/clauduo/img/screenshot-1-two-windows.png","image":"https://your-github-username.github.io/clauduo/img/og-1280x640.png","author":{"@type":"Person","name":"Mangalayan","url":"https://github.com/your-github-username"},"sameAs":["https://github.com/your-github-username/clauduo","https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo","https://open-vsx.org/extension/mangalayan/clauduo"],"keywords":"Claude Code multiple accounts, switch Claude Code account, Claude Code account switcher, Claude Code profiles, work and personal Claude account, CLAUDE_CONFIG_DIR, VS Code extension","featureList":["One Claude Code account per VS Code window","Switch accounts without logging out","Shared conversation history across accounts","Default account for new windows and per-folder rules","Terminals follow the window's account","Never reads or swaps tokens; clean uninstall"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use two Claude Code accounts at the same time in VS Code?","acceptedAnswer":{"@type":"Answer","text":"Install Clauduo, add your second account, and sign in once. Then open a second VS Code window on that account with Open in New Window as…. Each window runs Claude Code with its own account, so both can chat at once."}},{"@type":"Question","name":"How do I switch Claude Code accounts without logging out?","acceptedAnswer":{"@type":"Answer","text":"Click the account in the status bar (or press ⌘⌥⇧C / Ctrl+Alt+Shift+C) and pick another one. Each account stays signed in, so there is no /logout, /login or browser round-trip. Only that window’s extensions restart for a second."}},{"@type":"Question","name":"Why doesn’t CLAUDE_CONFIG_DIR work with the Claude Code VS Code extension?","acceptedAnswer":{"@type":"Answer","text":"The Claude Code panel inherits the environment of the VS Code window, not your terminal, so a variable set in your shell doesn’t reach it, and the claudeCode.environmentVariables setting applies to every window. Clauduo sets CLAUDE_CONFIG_DIR for each window before Claude Code starts. Read the full guide."}},{"@type":"Question","name":"Can I keep a work account and a personal account (Pro, Max, Team, Enterprise)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any accounts you can sign in to with Claude Code work: for example a personal Pro or Max plan in one window and a Team or Enterprise seat in another. Use each account within its plan’s terms."}},{"@type":"Question","name":"Is this an official Anthropic extension?","acceptedAnswer":{"@type":"Answer","text":"No. Clauduo is an independent, open-source project. It is not affiliated with or endorsed by Anthropic. It works alongside the official Claude Code extension without modifying it."}},{"@type":"Question","name":"Will I lose any conversations?","acceptedAnswer":{"@type":"Answer","text":"No. Every account shares ~/.claude/projects, so all conversations appear in every account and can be resumed from any of them. Deleting an account or uninstalling keeps them too, and Doctor merges back anything that ever ended up outside the shared folder, without overwriting."}},{"@type":"Question","name":"Does it read or store my tokens?","acceptedAnswer":{"@type":"Answer","text":"Never. Sign-in is Claude Code’s own. Claude Code stores each account’s login itself (in the macOS Keychain, or a file in that account’s folder on Linux and Windows). Clauduo only checks whether a login exists, and deletes it when you delete that account."}},{"@type":"Question","name":"What happens when I uninstall?","acceptedAnswer":{"@type":"Answer","text":"It removes the extra accounts’ folders and logins, removes empty folders it created, and deletes ~/.clauduo. Your Default account, ~/.claude, ~/.claude.json and every conversation stay exactly as they were. You can also do this any time with Remove All Clauduo Data…."}},{"@type":"Question","name":"Does switching restart anything?","acceptedAnswer":{"@type":"Answer","text":"Switching restarts the extensions in that window only (about a second), so Claude Code picks up the new account. Open editors stay, and other windows are not affected. A reply that is streaming at that moment is interrupted, and Claude Code offers to continue it."}},{"@type":"Question","name":"Does it work in Cursor, VSCodium or Windsurf?","acceptedAnswer":{"@type":"Answer","text":"It is published on Open VSX for editors that use it. It needs the Claude Code extension in the same editor, because it works by setting Claude Code’s config folder per window."}},{"@type":"Question","name":"Remote SSH, WSL or Dev Containers?","acceptedAnswer":{"@type":"Answer","text":"Clauduo runs where Claude Code runs. In a remote window, accounts and logins live on the remote machine, so add and sign in to them there."}},{"@type":"Question","name":"Does it work on Windows and Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. On Windows, folders are shared with junctions (no admin rights needed). Sharing individual files needs Developer Mode; without it, conversations are still shared and Doctor tells you which files aren’t."}}]}
 </script>
 <style>
   :root{
-    --bg:#0A0E1A; --bg2:#0F1424; --card:#131A2E; --card2:#0E1426;
-    --border:rgba(148,163,184,.14); --border2:rgba(148,163,184,.22);
-    --ink:#F8FAFC; --sub:#94A3B8; --faint:#64748B;
-    --amber:#F5A524; --amber2:#FBBF4D; --violet:#A78BFA; --violet2:#C4B5FD; --teal:#2DD4BF; --red:#F87171;
-    --grad:linear-gradient(95deg,var(--amber) 0%,#E39A6B 45%,var(--violet) 100%);
+    --bg:#0B0909; --bg2:#120E0D; --card:#1A1514; --card2:#110D0C;
+    --border:rgba(179,169,163,.14); --border2:rgba(179,169,163,.22);
+    --ink:#FAF7F5; --sub:#B3A9A3; --faint:#857A74;
+    --amber:#E54559; --amber2:#F07383; --violet:#CAD5E2; --violet2:#E2E8F0; --teal:#2DD4BF; --red:#F87171;
+    --grad:linear-gradient(95deg,var(--amber) 0%,#EE7A6E 45%,var(--violet) 100%);
     --head:'Space Grotesk',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -54,24 +54,24 @@
   code,kbd,.mono{font-family:var(--mono)}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--amber);color:#1A1204;padding:8px 14px;border-radius:8px;font-weight:700}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--amber);color:#1A0306;padding:8px 14px;border-radius:8px;font-weight:700}
   .skip:focus{top:12px}
 
   /* patch-bay dot backdrop */
   .bgdots{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:radial-gradient(rgba(148,163,184,.13) 1px,transparent 1.4px);background-size:26px 26px;
+    background-image:radial-gradient(rgba(179,169,163,.13) 1px,transparent 1.4px);background-size:26px 26px;
     -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 35%,transparent 100%);
     mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 35%,transparent 100%)}
   main,nav,footer{position:relative;z-index:1}
 
-  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#1A1204;font-weight:700;
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#1A0306;font-weight:700;
     font-family:var(--sans);padding:13px 22px;border-radius:12px;font-size:15.5px;cursor:pointer;border:1px solid transparent;
     transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-  .btn:hover{text-decoration:none;transform:translateY(-2px);background:var(--amber2);box-shadow:0 12px 32px rgba(245,165,36,.32)}
+  .btn:hover{text-decoration:none;transform:translateY(-2px);background:var(--amber2);box-shadow:0 12px 32px rgba(229,69,89,.32)}
   .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--border2);font-weight:600}
-  .btn.ghost:hover{background:rgba(148,163,184,.08);box-shadow:none;border-color:rgba(148,163,184,.4)}
-  .btn.vio{background:transparent;color:var(--violet2);border:1px solid rgba(167,139,250,.4);font-weight:600}
-  .btn.vio:hover{background:rgba(167,139,250,.1);box-shadow:none}
+  .btn.ghost:hover{background:rgba(179,169,163,.08);box-shadow:none;border-color:rgba(179,169,163,.4)}
+  .btn.vio{background:transparent;color:var(--violet2);border:1px solid rgba(202,213,226,.4);font-weight:600}
+  .btn.vio:hover{background:rgba(202,213,226,.1);box-shadow:none}
   .btn svg{flex:none}
 
   /* nav */
@@ -80,6 +80,7 @@
   nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
   nav .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink)}
   nav .brand:hover{text-decoration:none}
+  nav .brand .by{font-size:12px;font-weight:500;color:var(--faint)}
   .logo{width:34px;height:34px;flex:none}
   nav .name{font-family:var(--head);font-weight:700;font-size:16.5px;letter-spacing:-.2px}
   nav .sp{flex:1}
@@ -87,19 +88,19 @@
   nav .lk:hover{color:var(--ink);text-decoration:none}
   nav .gh{display:inline-flex;align-items:center;gap:7px;margin-left:20px;color:var(--ink);font-weight:600;font-size:14px;
     border:1px solid var(--border2);padding:7px 14px;border-radius:9px;transition:background .18s ease,border-color .18s ease}
-  nav .gh:hover{background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.4);text-decoration:none}
+  nav .gh:hover{background:rgba(179,169,163,.08);border-color:rgba(179,169,163,.4);text-decoration:none}
   @media (max-width:820px){ nav .lk{display:none} }
   @media (max-width:400px){ nav .name{font-size:15px} nav .gh span{display:none} }
 
   /* hero */
   .hero{text-align:center;padding:80px 0 40px;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;left:28%;top:-240px;transform:translateX(-50%);width:640px;height:520px;
-    background:radial-gradient(closest-side,rgba(245,165,36,.13),transparent);pointer-events:none}
+    background:radial-gradient(closest-side,rgba(229,69,89,.13),transparent);pointer-events:none}
   .hero::after{content:"";position:absolute;left:72%;top:-200px;transform:translateX(-50%);width:640px;height:520px;
-    background:radial-gradient(closest-side,rgba(167,139,250,.13),transparent);pointer-events:none}
+    background:radial-gradient(closest-side,rgba(202,213,226,.13),transparent);pointer-events:none}
   .hero .wrap{position:relative;z-index:1}
   .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;font-weight:500;
-    color:var(--sub);background:rgba(148,163,184,.06);border:1px solid var(--border2);
+    color:var(--sub);background:rgba(179,169,163,.06);border:1px solid var(--border2);
     padding:7px 16px;border-radius:20px;margin-bottom:26px}
   .eyebrow .ver{color:var(--amber2);font-weight:700}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);
@@ -121,37 +122,37 @@
   .demo-ctl .lbl{transition:color .3s ease}
   .demo-ctl .lbl.on-a{color:var(--amber2)}
   .demo-ctl .lbl.on-b{color:var(--violet2)}
-  .tog{position:relative;width:66px;height:34px;border-radius:20px;background:var(--card2);border:2px solid #33405F;cursor:pointer;padding:0;flex:none}
+  .tog{position:relative;width:66px;height:34px;border-radius:20px;background:var(--card2);border:2px solid #4A3C38;cursor:pointer;padding:0;flex:none}
   .tog .knob{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;
-    background:var(--amber);box-shadow:0 0 18px rgba(245,165,36,.55);transition:transform .45s cubic-bezier(.6,-.2,.3,1.3),background .45s ease,box-shadow .45s ease}
-  .demo[data-acct="b"] .tog .knob{transform:translateX(32px);background:var(--violet);box-shadow:0 0 18px rgba(167,139,250,.6)}
+    background:var(--amber);box-shadow:0 0 18px rgba(229,69,89,.55);transition:transform .45s cubic-bezier(.6,-.2,.3,1.3),background .45s ease,box-shadow .45s ease}
+  .demo[data-acct="b"] .tog .knob{transform:translateX(32px);background:var(--violet);box-shadow:0 0 18px rgba(202,213,226,.6)}
 
   .vsc{background:#0D1222;border:1px solid var(--border2);border-radius:14px;overflow:hidden;
     box-shadow:0 30px 90px rgba(2,6,17,.65),0 0 0 1px rgba(255,255,255,.02) inset}
-  .vsc .title{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0B1020;border-bottom:1px solid var(--border)}
+  .vsc .title{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0E0B0A;border-bottom:1px solid var(--border)}
   .vsc .title .d{width:11px;height:11px;border-radius:50%;background:#2B3550}
   .vsc .title .t{flex:1;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-right:40px}
   .vsc .body{display:grid;grid-template-columns:44px 196px 1fr;min-height:318px}
-  .act{background:#0B1020;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:14px}
+  .act{background:#0E0B0A;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:14px}
   .act span{width:20px;height:20px;border-radius:5px;background:#1E2740;display:block}
   .act span.sel{background:none;position:relative}
   .act span.sel::before{content:"";position:absolute;left:-12px;top:-2px;bottom:-2px;width:2px;background:var(--ink);border-radius:2px}
-  .side{background:#0E1426;border-right:1px solid var(--border);padding:12px 0;font-size:12.5px}
+  .side{background:#110D0C;border-right:1px solid var(--border);padding:12px 0;font-size:12.5px}
   .side .hd{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint);padding:0 14px 10px}
   .acc{display:flex;align-items:center;gap:9px;padding:7px 14px;transition:background .3s ease}
   .acc .ic{width:16px;height:16px;flex:none}
   .acc .nm{font-weight:600}
   .acc .ds{font-family:var(--mono);font-size:10px;color:var(--faint);margin-left:auto;white-space:nowrap;opacity:0;transition:opacity .3s ease}
   .acc.a .ic{color:var(--amber)} .acc.b .ic{color:var(--violet)}
-  .demo[data-acct="a"] .acc.a,.demo[data-acct="b"] .acc.b{background:rgba(148,163,184,.08)}
+  .demo[data-acct="a"] .acc.a,.demo[data-acct="b"] .acc.b{background:rgba(179,169,163,.08)}
   .demo[data-acct="a"] .acc.a .ds,.demo[data-acct="b"] .acc.b .ds{opacity:1}
   .acc.add{color:var(--faint);font-size:12px}
   .chat{padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
   .chat .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .chat .ch b{font-family:var(--head);font-size:14px}
   .who{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid;transition:color .35s ease,border-color .35s ease,background .35s ease}
-  .demo[data-acct="a"] .who{color:var(--amber2);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.07)}
-  .demo[data-acct="b"] .who{color:var(--violet2);border-color:rgba(167,139,250,.38);background:rgba(167,139,250,.08)}
+  .demo[data-acct="a"] .who{color:var(--amber2);border-color:rgba(229,69,89,.35);background:rgba(229,69,89,.07)}
+  .demo[data-acct="b"] .who{color:var(--violet2);border-color:rgba(202,213,226,.38);background:rgba(202,213,226,.08)}
   .sess-h{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
   .same{color:var(--teal);text-transform:none;letter-spacing:0;font-size:10.5px;opacity:0;transition:opacity .35s ease}
   .demo.pulse .same{opacity:1}
@@ -205,21 +206,21 @@
   .ps li{display:flex;gap:12px;padding:9px 20px;font-size:14.5px;color:var(--sub);line-height:1.5}
   .ps li .m{font-family:var(--mono);font-weight:700;flex:none;width:12px}
   .ps .before li .m{color:var(--red)}.ps .after li .m{color:var(--teal)}
-  .ps .after li{color:#D6DEEA}
+  .ps .after li{color:#EDE6E2}
   @media (max-width:760px){ .ps{grid-template-columns:1fr} }
 
   /* features */
   .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .feat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;
     transition:border-color .18s ease,transform .18s ease}
-  .feat:hover{border-color:rgba(245,165,36,.32);transform:translateY(-2px)}
-  .feat:nth-child(even):hover{border-color:rgba(167,139,250,.38)}
-  .feat .ic{width:40px;height:40px;border-radius:11px;background:rgba(245,165,36,.09);border:1px solid rgba(245,165,36,.24);
+  .feat:hover{border-color:rgba(229,69,89,.32);transform:translateY(-2px)}
+  .feat:nth-child(even):hover{border-color:rgba(202,213,226,.38)}
+  .feat .ic{width:40px;height:40px;border-radius:11px;background:rgba(229,69,89,.09);border:1px solid rgba(229,69,89,.24);
     display:flex;align-items:center;justify-content:center;color:var(--amber2);margin-bottom:15px}
-  .feat:nth-child(even) .ic{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.28);color:var(--violet2)}
+  .feat:nth-child(even) .ic{background:rgba(202,213,226,.1);border-color:rgba(202,213,226,.28);color:var(--violet2)}
   .feat h3{margin:0 0 7px;font-size:16px;letter-spacing:-.01em}
   .feat p{margin:0;color:var(--sub);font-size:14px}
-  .feat code,.feat kbd{font-size:.86em;background:rgba(148,163,184,.1);padding:1px 6px;border-radius:5px;color:var(--ink)}
+  .feat code,.feat kbd{font-size:.86em;background:rgba(179,169,163,.1);padding:1px 6px;border-radius:5px;color:var(--ink)}
   @media (max-width:980px){ .feats{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .feats{grid-template-columns:1fr} }
 
@@ -228,12 +229,12 @@
   .step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 24px;position:relative}
   .step .n{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--faint);margin-bottom:12px;display:flex;align-items:center;gap:10px}
   .step .n i{font-style:normal;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    color:#1A1204;background:var(--amber)}
-  .step:nth-child(2) .n i{background:#E39A6B}
+    color:#1A0306;background:var(--amber)}
+  .step:nth-child(2) .n i{background:#EE7A6E}
   .step:nth-child(3) .n i{background:var(--violet)}
   .step h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.02em}
   .step p{margin:0;color:var(--sub);font-size:14.5px}
-  .step code{font-size:.86em;background:rgba(148,163,184,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
+  .step code{font-size:.86em;background:rgba(179,169,163,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
   @media (max-width:820px){ .grid3{grid-template-columns:1fr} }
   .figure{margin:36px auto 0;max-width:980px}
   .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border2);background:var(--card2);
@@ -246,13 +247,13 @@
   .gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
   .gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--border2);background:var(--card2);
     transition:transform .2s ease,border-color .2s ease}
-  .gal button:hover img{transform:translateY(-3px);border-color:rgba(245,165,36,.4)}
+  .gal button:hover img{transform:translateY(-3px);border-color:rgba(229,69,89,.4)}
   .gal figcaption{font-size:13.5px;color:var(--sub);margin-top:10px}
   .gal figcaption b{color:var(--ink);font-weight:600;display:block;font-family:var(--head);font-size:14.5px}
   @media (max-width:900px){ .gal{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .gal{grid-template-columns:1fr} }
   dialog.lb{border:0;padding:0;background:transparent;max-width:min(1280px,94vw);max-height:92vh}
-  dialog.lb::backdrop{background:rgba(5,8,16,.86);backdrop-filter:blur(4px)}
+  dialog.lb::backdrop{background:rgba(8,6,6,.86);backdrop-filter:blur(4px)}
   dialog.lb img{display:block;max-width:100%;max-height:84vh;border-radius:12px;border:1px solid var(--border2)}
   dialog.lb p{color:var(--sub);text-align:center;margin:10px 0 0;font-size:14px}
   dialog.lb .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);
@@ -266,7 +267,7 @@
   .never h3 svg{color:var(--teal)}
   .never > p{color:var(--sub);margin:0 0 16px;font-size:14.5px}
   .never ul{list-style:none;margin:0;padding:0}
-  .never li{display:flex;gap:11px;padding:8px 0;border-top:1px solid var(--border);font-size:14.5px;color:#D6DEEA}
+  .never li{display:flex;gap:11px;padding:8px 0;border-top:1px solid var(--border);font-size:14.5px;color:#EDE6E2}
   .never li:first-child{border-top:0}
   .never li svg{flex:none;color:var(--teal);margin-top:3px}
   .never li span{color:var(--sub)}
@@ -291,11 +292,11 @@
   .card .for{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-bottom:12px}
   .card p{color:var(--sub);font-size:14px;margin:0 0 18px;flex:1}
   .card pre{margin:0 0 16px;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:11px 12px;
-    font-family:var(--mono);font-size:12px;color:#D6DEEA;white-space:pre-wrap;word-break:break-all}
+    font-family:var(--mono);font-size:12px;color:#EDE6E2;white-space:pre-wrap;word-break:break-all}
   .card .btn{align-self:flex-start;padding:10px 16px;font-size:14px}
   @media (max-width:900px){ .inst{grid-template-columns:1fr} }
   .tip{max-width:760px;margin:26px auto 0;text-align:center;color:var(--sub);font-size:14.5px}
-  .tip kbd{font-size:.86em;background:rgba(148,163,184,.12);border:1px solid var(--border2);border-bottom-width:2px;padding:1px 7px;border-radius:6px;color:var(--ink)}
+  .tip kbd{font-size:.86em;background:rgba(179,169,163,.12);border:1px solid var(--border2);border-bottom-width:2px;padding:1px 7px;border-radius:6px;color:var(--ink)}
 
   /* faq */
   .faq{max-width:800px;margin:0 auto}
@@ -307,7 +308,7 @@
   .faq details[open] summary::after{content:"−"}
   .faq .a{padding:0 20px 18px;color:var(--sub);font-size:15px}
   .faq .a p{margin:0 0 8px}
-  .faq code{font-size:.86em;background:rgba(148,163,184,.1);padding:1px 6px;border-radius:5px;color:var(--ink)}
+  .faq code{font-size:.86em;background:rgba(179,169,163,.1);padding:1px 6px;border-radius:5px;color:var(--ink)}
 
   /* final */
   .final{text-align:center;padding:96px 0 100px}
@@ -342,18 +343,20 @@
 <!-- shared SVG symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2340"/><stop offset="1" stop-color="#0A0E1A"/></linearGradient>
-    <linearGradient id="lg-knob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5A524"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241C1A"/><stop offset="1" stop-color="#0B0909"/></linearGradient>
+    <linearGradient id="lg-knob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E54559"/><stop offset="1" stop-color="#CAD5E2"/></linearGradient>
   </defs>
-  <symbol id="logo" viewBox="0 0 128 128">
-    <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#lg-bg)"/>
-    <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <rect x="20" y="49" width="88" height="38" rx="19" fill="#0A0E1A" stroke="#33405F" stroke-width="3"/>
-    <circle cx="39" cy="68" r="6" fill="#33405F"/>
-    <circle cx="89" cy="68" r="13.5" fill="url(#lg-knob)"/>
-    <path d="M36 17 Q36 31 50 31 Q36 31 36 45 Q36 31 22 31 Q36 31 36 17 Z" fill="#F5A524"/>
-    <path d="M94 93 Q94 103 104 103 Q94 103 94 113 Q94 103 84 103 Q94 103 94 93 Z" fill="#A78BFA"/>
-  </symbol>
+  <symbol id="logo" viewBox="0 0 128 128"><rect x="2" y="2" width="124" height="124" rx="28" fill="#0B0909"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <g fill="none" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M32 22 H72 Q82 22 82 32 V56 Q82 66 72 66 H46 L28 82 V66 Q20 66 20 56 V32 Q20 22 32 22 Z" stroke="#D50C18"/>
+    <path d="M94 48 H54 Q44 48 44 58 V82 Q44 92 54 92 H80 L98 108 V92 Q106 92 106 82 V58 Q106 48 94 48 Z" stroke="#CAD5E2" fill="#0B0909"/>
+  </g>
+  <circle cx="28" cy="90" r="5.5" fill="#D50C18"/>
+  <circle cx="98" cy="116" r="5.5" fill="#CAD5E2"/>
+  <circle cx="62" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="75" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="88" cy="70" r="4.5" fill="#E54559"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
@@ -366,7 +369,7 @@
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top" aria-label="Clauduo home">
     <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="name">Clauduo</span>
+    <span class="name">Clauduo</span><span class="by">by Mangalayan</span>
   </a>
   <span class="sp"></span>
   <a class="lk" href="#features">Features</a>
@@ -386,10 +389,10 @@
   <h1><span class="kick">Multiple Claude Code accounts in VS Code</span>Every window,<br> <span class="g">its own Claude.</span></h1>
   <p class="lead">Run several Claude Code accounts in VS Code <b>at the same time</b>: one account per window, <b>one shared conversation history</b>, and nothing of Claude’s touched. No more <code>/logout</code> and <code>/login</code> to switch between work and personal accounts.</p>
   <div class="cta">
-    <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo" target="_blank" rel="noopener">
+    <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo" target="_blank" rel="noopener">
       <svg width="17" height="17" aria-hidden="true"><use href="#i-dl"/></svg>Install for VS Code
     </a>
-    <a class="btn vio" href="https://open-vsx.org/extension/your-publisher-id/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a>
+    <a class="btn vio" href="https://open-vsx.org/extension/mangalayan/clauduo" target="_blank" rel="noopener">Open VSX · Cursor, VSCodium</a>
     <a class="btn ghost" href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">
       <svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub
     </a>
@@ -577,12 +580,12 @@
   <div class="inst">
     <div class="card reveal"><h3>VS Code Marketplace</h3><div class="for">Visual Studio Code</div>
       <p>Search for “Clauduo” in the Extensions view, or install from the Marketplace page.</p>
-      <pre>code --install-extension your-publisher-id.clauduo</pre>
-      <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo" target="_blank" rel="noopener">Open Marketplace</a></div>
+      <pre>code --install-extension mangalayan.clauduo</pre>
+      <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo" target="_blank" rel="noopener">Open Marketplace</a></div>
     <div class="card reveal"><h3>Open VSX</h3><div class="for">Cursor · VSCodium · Windsurf</div>
       <p>For editors that use the Open VSX registry. Search for “Clauduo” in their Extensions view.</p>
-      <pre>ovsx get your-publisher-id.clauduo</pre>
-      <a class="btn vio" href="https://open-vsx.org/extension/your-publisher-id/clauduo" target="_blank" rel="noopener">Open VSX page</a></div>
+      <pre>ovsx get mangalayan.clauduo</pre>
+      <a class="btn vio" href="https://open-vsx.org/extension/mangalayan/clauduo" target="_blank" rel="noopener">Open VSX page</a></div>
     <div class="card reveal"><h3>From a VSIX file</h3><div class="for">Any VS Code–based editor</div>
       <p>Download the <code>.vsix</code> from GitHub Releases (or build it yourself) and install it from the command line.</p>
       <pre>code --install-extension clauduo-&lt;version&gt;.vsix</pre>
@@ -612,10 +615,10 @@
 </div></section>
 
 <section class="final"><div class="wrap reveal">
-  <div class="term"><span class="p">$</span> <span class="c">code --install-extension</span> <span class="v">your-publisher-id.clauduo</span></div>
+  <div class="term"><span class="p">$</span> <span class="c">code --install-extension</span> <span class="v">mangalayan.clauduo</span></div>
   <h2 style="margin-bottom:28px">Stop signing out. <span class="g">Start switching.</span></h2>
   <div class="cta">
-    <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo" target="_blank" rel="noopener">
+    <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo" target="_blank" rel="noopener">
       <svg width="17" height="17" aria-hidden="true"><use href="#i-dl"/></svg>Install for VS Code
     </a>
     <a class="btn ghost" href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Star on GitHub</a>
@@ -629,6 +632,7 @@
     <div class="row">
       <span class="brandline"><svg width="24" height="24" aria-hidden="true"><use href="#logo"/></svg>Clauduo <span class="ver">v0.3.1</span></span>
       <span class="sp"></span>
+      <a href="https://mangalayan.com" target="_blank" rel="noopener">Mangalayan</a>
       <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/your-github-username/clauduo/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">User guide</a>
       <a href="https://github.com/your-github-username/clauduo/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
@@ -636,7 +640,7 @@
       <a href="multiple-claude-code-accounts.html">Multiple accounts guide</a>
       <a href="privacy.html">Privacy</a>
     </div>
-    <p class="legal">MIT © 2026 Yuvraj Singh Rawal. Based on <a href="https://github.com/hanif-mianjee/claude-switchboard">Claude Switchboard</a> by Hanif Mianjee. Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+    <p class="legal">MIT © 2026 Mangalayan. Based on <a href="https://github.com/hanif-mianjee/claude-switchboard">Claude Switchboard</a> by Hanif Mianjee. Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
   </div>
 </footer>
 

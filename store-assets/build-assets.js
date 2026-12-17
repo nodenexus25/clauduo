@@ -3,7 +3,7 @@
 //   cd store-assets && npm install && npm run build
 // Edit the text/data HERE, never the generated SVG/PNG. Pure SVG -> PNG via sharp.
 //
-// Brand: dark "patch bay" theme. Amber = account A, violet = account B, teal = accent.
+// Brand: Mangalayan. Warm black, Mangalayan red (C.amber) = account A, silver (C.violet) = account B, teal = success.
 // All people, emails and companies are dummy data.
 const sharp = require('sharp');
 const fs = require('fs');
@@ -16,12 +16,12 @@ const MEDIA = path.join(ROOT, 'media');
 fs.mkdirSync(DOCS_IMG, { recursive: true });
 
 const C = {
-  bg: '#0A0E1A', bg2: '#0F1424', card: '#131A2E', card2: '#0E1426', deep: '#070A13',
-  line: '#24304D', line2: '#33405F',
-  ink: '#F8FAFC', sub: '#94A3B8', faint: '#64748B',
-  amber: '#F5A524', violet: '#A78BFA', teal: '#2DD4BF', red: '#F87171',
-  warnBg: '#7A5A0B', chrome: '#0C1120', code: '#0B1020',
-  kw: '#C4B5FD', str: '#FCD34D', fn: '#5EEAD4', cm: '#5B6884', num: '#F9A8D4',
+  bg: '#0B0909', bg2: '#120E0D', card: '#1A1514', card2: '#110D0C', deep: '#060505',
+  line: '#3A2F2C', line2: '#4A3C38',
+  ink: '#FAF7F5', sub: '#B3A9A3', faint: '#857A74',
+  amber: '#E54559', violet: '#CAD5E2', teal: '#2DD4BF', red: '#F87171',
+  warnBg: '#7A5A0B', chrome: '#0F0C0B', code: '#0E0B0A',
+  kw: '#E2E8F0', str: '#FCD34D', fn: '#5EEAD4', cm: '#7A6E68', num: '#F9A8D4',
 };
 const SANS = 'Helvetica, Arial, sans-serif';
 const MONO = 'Menlo, Monaco, Courier New, monospace';
@@ -60,8 +60,8 @@ function wrap(w, h, inner) {
 }
 function page(w, h) {
   let s = `<rect width="${w}" height="${h}" fill="url(#bg)"/><rect width="${w}" height="${h}" fill="url(#glowA)"/><rect width="${w}" height="${h}" fill="url(#glowB)"/>`;
-  for (let gx = 0; gx <= w; gx += 44) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="${h}" stroke="#94A3B8" stroke-opacity="0.04"/>`;
-  for (let gy = 0; gy <= h; gy += 44) s += `<line x1="0" y1="${gy}" x2="${w}" y2="${gy}" stroke="#94A3B8" stroke-opacity="0.04"/>`;
+  for (let gx = 0; gx <= w; gx += 44) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="${h}" stroke="#B3A9A3" stroke-opacity="0.04"/>`;
+  for (let gy = 0; gy <= h; gy += 44) s += `<line x1="0" y1="${gy}" x2="${w}" y2="${gy}" stroke="#B3A9A3" stroke-opacity="0.04"/>`;
   return s;
 }
 function T(x, y, str, o = {}) {
@@ -107,6 +107,7 @@ function glyph(name, cx, cy, s, color, sw = null) {
     case 'search': return g('<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2 L14 14"/>');
     case 'git': return g('<circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="6" r="1.6"/><path d="M4.5 5.1 V10.9 M11.5 7.6 C11.5 10 4.5 9 4.5 10.9"/>');
     case 'ext': return g('<rect x="2" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5" transform="rotate(12 12 4)"/>');
+    case 'bubbles': return g('<path d="M2.5 1.5h6a1.5 1.5 0 0 1 1.5 1.5v1.5H7.5A1.5 1.5 0 0 0 6 6v2.5H4.5L2.5 10.5V8.5A1.5 1.5 0 0 1 1 7V3a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 5.5h6A1.5 1.5 0 0 1 15 7v4a1.5 1.5 0 0 1-1.5 1.5v2l-2-2h-4A1.5 1.5 0 0 1 6 11V7a1.5 1.5 0 0 1 1.5-1.5z"/>');
     case 'toggle': return g('<rect x="1" y="4.5" width="14" height="7" rx="3.5"/><circle cx="11.3" cy="8" r="2" fill="' + color + '"/>');
     case 'terminal': return g('<path d="M3 4.5 L7 8 L3 11.5 M8.5 12 H13"/>');
     case 'close': return g('<path d="M4 4 L12 12 M12 4 L4 12"/>');
@@ -175,7 +176,7 @@ function vscodeWindow(x, y, w, h, o = {}) {
   s += `<rect x="${x}" y="${top}" width="${AB}" height="${bottom - top}" fill="${C.chrome}"/><line x1="${x + AB}" y1="${top}" x2="${x + AB}" y2="${bottom}" stroke="${C.line}"/>`;
   ['files', 'search', 'git', 'ext'].forEach((n, i) => { s += glyph(n, x + AB / 2, top + 26 + i * 44, 20, C.faint); });
   const sbActive = !!sidebar;
-  s += glyph('toggle', x + AB / 2, top + 26 + 4 * 44, 22, sbActive ? C.amber : C.sub);
+  s += glyph('bubbles', x + AB / 2, top + 26 + 4 * 44, 22, sbActive ? C.amber : C.sub);
   // activity-bar count: accounts that still need a sign-in (matches attentionBadge())
   if (sbActive) {
     const bx = x + AB / 2 + 10, by = top + 26 + 4 * 44 + 9;
@@ -245,7 +246,7 @@ function headline(x, y, a, b, o = {}) {
   return T(x, y, a, { size, weight: 800, fill: C.ink, anchor, ls: -0.8 }) + (b ? T(x, y + size * 1.15, b, { size, weight: 800, fill: 'url(#sig)', anchor, ls: -0.8 }) : '');
 }
 function brandTag(x, y) {
-  return logo(x, y - 26, 34) + T(x + 46, y - 3, 'Clauduo', { size: 19, weight: 700, fill: C.ink });
+  return logo(x, y - 26, 34) + T(x + 46, y - 3, 'Clauduo', { size: 19, weight: 700, fill: C.ink }) + T(x + 132, y - 3, 'by Mangalayan', { size: 14, fill: C.faint });
 }
 
 function render(name, w, h, inner, { flatten = true } = {}) {
@@ -550,10 +551,10 @@ function ss6() {
 function miniSwitch(x, y, w) {
   // two stacked status bars showing the switch from Personal to Work
   let s = '';
-  const sbA = statusBar(x, y, w, A.personal, { h: 44, size: 19, highlight: true, right: 'alex@personal.dev' });
+  const sbA = statusBar(x, y, w, A.personal, { h: 44, size: 19, highlight: true, right: null });
   s += `<rect x="${x}" y="${y}" width="${w}" height="44" rx="8" fill="${C.card2}" stroke="${C.line2}"/>` + sbA.svg;
   s += glyph('swap', x + w / 2, y + 74, 26, C.sub, 2.2);
-  const sbB = statusBar(x, y + 104, w, A.work, { h: 44, size: 19, highlight: true, right: 'alex@acme.dev' });
+  const sbB = statusBar(x, y + 104, w, A.work, { h: 44, size: 19, highlight: true, right: null });
   s += `<rect x="${x}" y="${y + 104}" width="${w}" height="44" rx="8" fill="${C.card2}" stroke="${C.line2}"/>` + sbB.svg;
   return s;
 }
@@ -563,6 +564,7 @@ function promo(name, W, H) {
   const lx = Math.round(80 * scale);
   s += logo(lx, Math.round(70 * scale), Math.round(96 * scale));
   s += T(lx + Math.round(116 * scale), Math.round(132 * scale), 'Clauduo', { size: Math.round(40 * scale), weight: 800, ls: -0.6 });
+  s += T(lx + Math.round(290 * scale), Math.round(132 * scale), 'by Mangalayan', { size: Math.round(20 * scale), weight: 600, fill: C.sub });
   s += T(lx, Math.round(250 * scale), 'Every window,', { size: Math.round(54 * scale), weight: 800, ls: -1 });
   s += T(lx, Math.round(314 * scale), 'its own Claude.', { size: Math.round(54 * scale), weight: 800, fill: 'url(#sig)', ls: -1 });
   s += T(lx, Math.round(366 * scale), 'Run your Claude Code accounts side by side —', { size: Math.round(21 * scale), fill: C.sub });

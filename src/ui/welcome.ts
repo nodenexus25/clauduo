@@ -133,17 +133,17 @@ export class WelcomePage implements vscode.Disposable {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clauduo</title>
 <style nonce="${nonce}">
-  :root{--bg:#0A0E1A;--bg2:#0F1424;--card:#131A2E;--line:rgba(148,163,184,.16);--ink:#F8FAFC;--sub:#94A3B8;--faint:#64748B;
-    --amber:#F5A524;--violet:#A78BFA;--teal:#2DD4BF;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  :root{--bg:#0B0909;--bg2:#120E0D;--card:#1A1514;--line:rgba(179,169,163,.16);--ink:#FAF7F5;--sub:#B3A9A3;--faint:#857A74;
+    --amber:#E54559;--violet:#CAD5E2;--teal:#2DD4BF;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
-    background-image:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(245,165,36,.13),transparent),radial-gradient(ellipse 50% 40% at 100% 0%,rgba(167,139,250,.12),transparent)}
+    background-image:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(229,69,89,.13),transparent),radial-gradient(ellipse 50% 40% at 100% 0%,rgba(202,213,226,.12),transparent)}
   .wrap{max-width:920px;margin:0 auto;padding:40px 28px 56px}
   header{display:flex;align-items:center;gap:14px} header img{width:52px;height:52px} header .n{font-weight:700;font-size:16px}
   header .v{font-family:var(--mono);color:var(--faint);font-size:12px}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:34px 0 10px;font-family:var(--mono);font-size:12px;color:var(--amber);
-    background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.25);padding:5px 12px;border-radius:20px}
-  .pulse{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,165,36,.18)}
+    background:rgba(229,69,89,.08);border:1px solid rgba(229,69,89,.25);padding:5px 12px;border-radius:20px}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(229,69,89,.18)}
   h1{font-size:clamp(26px,4.4vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
   .grad{background:linear-gradient(95deg,var(--amber),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{color:var(--sub);font-size:16.5px;max-width:640px;margin:0 0 8px}
@@ -154,15 +154,15 @@ export class WelcomePage implements vscode.Disposable {
   .card p{margin:0 0 14px;color:var(--sub);font-size:13.5px}
   button{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:9px;padding:8px 14px;border:1px solid var(--line);
     background:transparent;color:var(--ink);transition:transform .15s ease,background .15s ease}
-  button:hover{background:rgba(148,163,184,.1)} button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-  button.primary{background:var(--amber);color:#1A1203;border-color:transparent} button.primary:hover{background:#FFB93F;transform:translateY(-1px)}
+  button:hover{background:rgba(179,169,163,.1)} button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  button.primary{background:var(--amber);color:#1A0306;border-color:transparent} button.primary:hover{background:#FFB93F;transform:translateY(-1px)}
   .row{display:flex;gap:10px;flex-wrap:wrap}
   .accounts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .accounts li{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
   .accounts .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
   .accounts .here{font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid rgba(45,212,191,.3);padding:1px 8px;border-radius:20px}
   .accounts .mail{margin-left:auto;color:var(--sub);font-size:13px} .warn{color:var(--amber)}
-  .banner{margin-top:18px;background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.3);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .banner{margin-top:18px;background:rgba(229,69,89,.08);border:1px solid rgba(229,69,89,.3);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .banner p{margin:0;flex:1;min-width:220px}
   kbd{font-family:var(--mono);font-size:12.5px;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px}
   .tips{display:grid;gap:10px;margin:0;padding:0;list-style:none} .tips li{color:var(--sub);font-size:14px} .tips b{color:var(--ink)}
@@ -170,16 +170,16 @@ export class WelcomePage implements vscode.Disposable {
   .trust li{font-size:13.5px;color:var(--sub);padding-left:22px;position:relative} .trust li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
   .rel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 10px;margin-top:14px}
   .rel h3{font-size:16px;display:flex;gap:10px;align-items:center} .rel li{color:var(--sub);font-size:14px;margin:4px 0}
-  .tag{font-family:var(--mono);font-size:11.5px;color:var(--violet);border:1px solid rgba(167,139,250,.35);padding:1px 8px;border-radius:20px}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--violet);border:1px solid rgba(202,213,226,.35);padding:1px 8px;border-radius:20px}
   footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--faint);font-size:12.5px}
   footer a{color:var(--sub);cursor:pointer;text-decoration:none} footer a:hover{color:var(--ink)} footer .sp{flex:1}
   .mt{margin-top:12px} .fine{color:var(--faint);font-size:11.5px;margin-top:14px}
-  .c-blue{--c:#60A5FA} .c-green{--c:#4ADE80} .c-purple{--c:#A78BFA} .c-orange{--c:#FB923C} .c-red{--c:#F87171} .c-yellow{--c:#F5A524} .c-neutral{--c:#CBD5E1}
+  .c-blue{--c:#60A5FA} .c-green{--c:#4ADE80} .c-purple{--c:#CAD5E2} .c-orange{--c:#FB923C} .c-red{--c:#F87171} .c-yellow{--c:#E54559} .c-neutral{--c:#CBD5E1}
   label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
-  <header><img src="${logo}" alt=""><div><div class="n">Clauduo</div><div class="v">v${esc(version)} · unofficial · open source</div></div></header>
+  <header><img src="${logo}" alt=""><div><div class="n">Clauduo</div><div class="v">by Mangalayan · v${esc(version)} · unofficial · open source</div></div></header>
   ${hero}
   ${needsSignIn ? `<div class="banner"><p><b>${esc(active!.name)}</b> is used in this window but isn't signed in yet.</p><button class="primary" data-cmd="clauduo.signInHere">Sign in now</button></div>` : ''}
   ${notes ? `<h2>Release notes</h2>${notes}` : ''}

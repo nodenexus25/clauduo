@@ -500,7 +500,7 @@ export function registerCommands(ctx: vscode.ExtensionContext, state: ClauduoSta
     if (p) await moreActionsFlow(p);
   });
 
-  reg('clauduo.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:your-publisher-id.clauduo'));
+  reg('clauduo.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:mangalayan.clauduo'));
 
   reg('clauduo.addFolderRule', async (arg: Arg) => {
     const p = await pick(arg, 'Always use an account for a folder');

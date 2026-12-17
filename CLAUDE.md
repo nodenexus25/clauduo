@@ -4,9 +4,9 @@ VS Code extension (TypeScript, built with `tsc`, **no runtime dependencies**) th
 
 Repo: <https://github.com/your-github-username/clauduo> · Site: <https://your-github-username.github.io/clauduo/> (GitHub Pages from `docs/`)
 
-Owner: Yuvraj Singh Rawal. Clauduo is a fork of [Claude Switchboard](https://github.com/hanif-mianjee/claude-switchboard) 0.3.1 by Hanif Mianjee (MIT). Keep his copyright line in LICENSE and the Credits section in README.
+Owner: Mangalayan. Clauduo is a fork of [Claude Switchboard](https://github.com/hanif-mianjee/claude-switchboard) 0.3.1 by Hanif Mianjee (MIT). Keep his copyright line in LICENSE and the Credits section in README.
 
-`your-github-username` and `your-publisher-id` are placeholders until the GitHub repo and Marketplace publisher exist; replace them everywhere before publishing.
+`your-github-username` and `mangalayan` are placeholders until the GitHub repo and Marketplace publisher exist; replace them everywhere before publishing.
 
 ## Repo rules (from the owner, always apply)
 
@@ -49,7 +49,7 @@ These are stated in README, SECURITY.md, the website, the welcome page and the s
 | `src/core/*` | **No `vscode` imports** (used by the uninstall hook and tests): paths, registry, linker, seed, resolver, handoff, keychain, identity, cli, profiles (create/delete/revert) |
 | `src/uninstall.ts` | `vscode:uninstall` entry |
 | `test/core.test.ts` | `node:test` against a scratch home through `CLAUDUO_HOME` |
-| `media/logo.svg` | Master logo (toggle + amber and violet sparks); `media/icon.png` is generated |
+| `media/logo.svg` | Master logo (two chat bubbles, red and silver, with tip dots); `media/icon.png` is generated. The site pages embed a copy inline (`#logo` symbol, privacy and guide headers): update them too |
 | `resources/clauduo.svg` | Monochrome activity bar icon |
 | `store-assets/build-assets.js` | Generates screenshots, promo and OG images and icons (SVG → PNG via sharp). **Edit here, never the PNG/SVG outputs**; `npm run assets` |
 | `docs/index.html`, `docs/privacy.html`, `docs/img/` | Marketing site (title, h1, FAQ and FAQPage structured data are tuned for "multiple Claude Code accounts"; keep FAQ entries and the structured data in sync) |
@@ -61,9 +61,9 @@ These are stated in README, SECURITY.md, the website, the welcome page and the s
 
 ## Brand
 
-Dark "patch-bay" look:
+A [Mangalayan](https://mangalayan.com) product. Always say "by Mangalayan" next to the name (README, site, welcome page, store images). Matches the Mangalayan crown-M logo: bold strokes on black, dots on the tips.
 
-- **Colours:** bg `#0A0E1A`, card `#131A2E`, ink `#F8FAFC`, sub `#94A3B8`, **amber `#F5A524`** (primary / account A), **violet `#A78BFA`** (account B), teal `#2DD4BF` (success). The signature is an amber→violet gradient.
+- **Colours:** bg `#0B0909` (warm black), card `#1A1514`, ink `#FAF7F5`, sub `#B3A9A3`, **Mangalayan red `#D50C18`** (logo) and accent **`#E54559`** (primary / account A; `C.amber` in build-assets.js), **silver `#CAD5E2`** (account B; `C.violet`), teal `#2DD4BF` (success). The signature is a red→silver gradient.
 - **Copy:** "Every window, its own Claude." Always include the unofficial disclaimer.
 - **Never** use Anthropic logos or the Claude starburst.
 - Images use made-up data only (`alex@personal.dev`, `alex@acme.dev`, "Acme").

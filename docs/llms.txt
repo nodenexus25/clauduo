@@ -11,8 +11,8 @@
 
 - [Website](https://your-github-username.github.io/clauduo/)
 - [How to use multiple Claude Code accounts in VS Code (guide)](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html)
-- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo)
-- [Open VSX](https://open-vsx.org/extension/your-publisher-id/clauduo)
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo)
+- [Open VSX](https://open-vsx.org/extension/mangalayan/clauduo)
 - [Source code and README](https://github.com/your-github-username/clauduo)
 - [User guide](https://github.com/your-github-username/clauduo/blob/main/docs/USER_GUIDE.md)
 - [How it works](https://github.com/your-github-username/clauduo/blob/main/docs/HOW_IT_WORKS.md)

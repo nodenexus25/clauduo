@@ -9,14 +9,14 @@
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="alternate icon" type="image/png" href="img/icon-256.png">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0A0E1A">
+<meta name="theme-color" content="#0B0909">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A0E1A; --card:#131A2E; --card2:#0E1426; --border:rgba(148,163,184,.14); --border2:rgba(148,163,184,.22);
-    --ink:#F8FAFC; --sub:#94A3B8; --faint:#64748B; --amber:#F5A524; --amber2:#FBBF4D; --violet:#A78BFA; --teal:#2DD4BF;
+    --bg:#0B0909; --card:#1A1514; --card2:#110D0C; --border:rgba(179,169,163,.14); --border2:rgba(179,169,163,.22);
+    --ink:#FAF7F5; --sub:#B3A9A3; --faint:#857A74; --amber:#E54559; --amber2:#F07383; --violet:#CAD5E2; --teal:#2DD4BF;
     --head:'Space Grotesk',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -40,7 +40,7 @@
   h2::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--violet));flex:none}
   p,li{color:var(--sub)}
   p b,li b{color:var(--ink)}
-  code{font-family:var(--mono);font-size:.86em;background:rgba(148,163,184,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
+  code{font-family:var(--mono);font-size:.86em;background:rgba(179,169,163,.1);padding:1px 6px;border-radius:5px;color:var(--ink);word-break:break-word}
   .updated{font-family:var(--mono);font-size:13px;color:var(--faint)}
   .tldr{background:linear-gradient(180deg,rgba(45,212,191,.07),transparent 80%),var(--card);
     border:1px solid rgba(45,212,191,.25);border-radius:14px;padding:20px 22px;font-size:16.5px;color:var(--sub);margin-top:24px}
@@ -53,19 +53,17 @@
 <div class="wrap">
   <div class="top">
     <a class="brand" href="index.html" aria-label="Clauduo home">
-      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
-        <defs>
-          <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A2340"/><stop offset="1" stop-color="#0A0E1A"/></linearGradient>
-          <linearGradient id="pkn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5A524"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
-        </defs>
-        <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#pbg)"/>
-        <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
-        <rect x="20" y="49" width="88" height="38" rx="19" fill="#0A0E1A" stroke="#33405F" stroke-width="3"/>
-        <circle cx="39" cy="68" r="6" fill="#33405F"/>
-        <circle cx="89" cy="68" r="13.5" fill="url(#pkn)"/>
-        <path d="M36 17 Q36 31 50 31 Q36 31 36 45 Q36 31 22 31 Q36 31 36 17 Z" fill="#F5A524"/>
-        <path d="M94 93 Q94 103 104 103 Q94 103 94 113 Q94 103 84 103 Q94 103 94 93 Z" fill="#A78BFA"/>
-      </svg>
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><rect x="2" y="2" width="124" height="124" rx="28" fill="#0B0909"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <g fill="none" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M32 22 H72 Q82 22 82 32 V56 Q82 66 72 66 H46 L28 82 V66 Q20 66 20 56 V32 Q20 22 32 22 Z" stroke="#D50C18"/>
+    <path d="M94 48 H54 Q44 48 44 58 V82 Q44 92 54 92 H80 L98 108 V92 Q106 92 106 82 V58 Q106 48 94 48 Z" stroke="#CAD5E2" fill="#0B0909"/>
+  </g>
+  <circle cx="28" cy="90" r="5.5" fill="#D50C18"/>
+  <circle cx="98" cy="116" r="5.5" fill="#CAD5E2"/>
+  <circle cx="62" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="75" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="88" cy="70" r="4.5" fill="#E54559"/></svg>
       <b>Clauduo</b>
     </a>
   </div>
@@ -113,7 +111,7 @@
   <p>Questions or concerns: <a href="https://github.com/your-github-username/clauduo/issues" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
   </main>
 
-  <footer>Open source · MIT · © 2026 Yuvraj Singh Rawal · <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Source code</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
+  <footer>Open source · MIT · © 2026 Mangalayan · <a href="https://github.com/your-github-username/clauduo" target="_blank" rel="noopener">Source code</a><br>Unofficial — not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
 </div>
 </body>
 </html>

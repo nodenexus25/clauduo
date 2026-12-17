@@ -1,28 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1A2340"/>
-      <stop offset="1" stop-color="#0A0E1A"/>
-    </linearGradient>
-    <linearGradient id="knob" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F5A524"/>
-      <stop offset="1" stop-color="#A78BFA"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F5A524" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg)"/>
+  <!-- Clauduo by Mangalayan: two chat bubbles (two accounts, one conversation),
+       drawn like the Mangalayan crown "M": bold strokes on black, dots on the tips. -->
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#0B0909"/>
   <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
-  <!-- switch track -->
-  <rect x="20" y="49" width="88" height="38" rx="19" fill="#0A0E1A" stroke="#33405F" stroke-width="3"/>
-  <!-- the slot the knob left -->
-  <circle cx="39" cy="68" r="6" fill="#33405F"/>
-  <!-- knob -->
-  <circle cx="89" cy="68" r="24" fill="url(#glow)"/>
-  <circle cx="89" cy="68" r="13.5" fill="url(#knob)"/>
-  <!-- two sparks: two accounts -->
-  <path d="M36 17 Q36 31 50 31 Q36 31 36 45 Q36 31 22 31 Q36 31 36 17 Z" fill="#F5A524"/>
-  <path d="M94 93 Q94 103 104 103 Q94 103 94 113 Q94 103 84 103 Q94 103 94 93 Z" fill="#A78BFA"/>
+  <g fill="none" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- bubble A (back): Mangalayan red -->
+    <path d="M32 22 H72 Q82 22 82 32 V56 Q82 66 72 66 H46 L28 82 V66 Q20 66 20 56 V32 Q20 22 32 22 Z" stroke="#D50C18"/>
+    <!-- bubble B (front): silver; the dark fill hides bubble A behind it -->
+    <path d="M94 48 H54 Q44 48 44 58 V82 Q44 92 54 92 H80 L98 108 V92 Q106 92 106 82 V58 Q106 48 94 48 Z" stroke="#CAD5E2" fill="#0B0909"/>
+  </g>
+  <!-- tip dots, like the crown's -->
+  <circle cx="28" cy="90" r="5.5" fill="#D50C18"/>
+  <circle cx="98" cy="116" r="5.5" fill="#CAD5E2"/>
+  <!-- typing dots inside bubble B -->
+  <circle cx="62" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="75" cy="70" r="4.5" fill="#E54559"/>
+  <circle cx="88" cy="70" r="4.5" fill="#E54559"/>
 </svg>

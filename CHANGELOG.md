@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Clauduo**: first version under the new name, by Yuvraj Singh Rawal. Built on Claude Switchboard 0.3.1 by Hanif Mianjee (MIT).
+- **Clauduo**: first version under the new name, by Mangalayan. Built on Claude Switchboard 0.3.1 by Hanif Mianjee (MIT).
 - New IDs: commands and settings are `clauduo.*`, and data lives in `~/.clauduo`, so Clauduo never clashes with Claude Switchboard.
 
 _Versions 0.3.1 and earlier below were released as Claude Switchboard by Hanif Mianjee._

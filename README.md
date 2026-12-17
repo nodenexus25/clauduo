@@ -4,12 +4,14 @@
 
 <h1 align="center">Clauduo</h1>
 
+<p align="center">by <a href="https://mangalayan.com">Mangalayan</a></p>
+
 <p align="center"><b>Multiple Claude Code accounts in VS Code. Every window, its own Claude.</b><br>
 Switch between work and personal Claude Code accounts without logging out, or run them side by side: one account per window, one shared conversation history.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=your-publisher-id.clauduo">VS Code Marketplace</a> ·
-  <a href="https://open-vsx.org/extension/your-publisher-id/clauduo">Open VSX</a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo">VS Code Marketplace</a> ·
+  <a href="https://open-vsx.org/extension/mangalayan/clauduo">Open VSX</a> ·
   <a href="https://your-github-username.github.io/clauduo/">Website</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html">Multiple accounts guide</a>
@@ -120,7 +122,7 @@ Yes, from Open VSX, as long as the Claude Code extension is installed in the sam
 
 ## License
 
-[MIT](LICENSE) © Yuvraj Singh Rawal.
+[MIT](LICENSE) © Mangalayan.
 
 ## Credits
 

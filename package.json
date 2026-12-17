@@ -1,16 +1,17 @@
 {
   "name": "clauduo",
   "displayName": "Clauduo: Multi-Account for Claude Code",
-  "description": "Use multiple Claude Code accounts in VS Code at the same time. Switch between work and personal accounts without logging out: one account per window, one shared chat history. Unofficial, open source.",
+  "description": "Use multiple Claude Code accounts in VS Code at the same time. Switch between work and personal accounts without logging out: one account per window, one shared chat history. Unofficial, open source. By Mangalayan.",
   "version": "0.3.1",
-  "publisher": "your-publisher-id",
+  "publisher": "mangalayan",
   "author": {
-    "name": "Yuvraj Singh Rawal"
+    "name": "Mangalayan",
+    "url": "https://mangalayan.com"
   },
   "license": "MIT",
   "icon": "media/icon.png",
   "galleryBanner": {
-    "color": "#0A0E1A",
+    "color": "#0B0909",
     "theme": "dark"
   },
   "pricing": "Free",
