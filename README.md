@@ -1,29 +1,41 @@
 <p align="center">
-  <img src="docs/img/icon-256.png" width="112" alt="Clauduo logo">
+  <a href="https://marketplace.visualstudio.com/items?itemName=Mangalayan.clauduo"><img src="docs/img/promo-marquee-1400x560.png" alt="Clauduo by Mangalayan: every window, its own Claude" width="100%"></a>
 </p>
 
-<h1 align="center">Clauduo</h1>
-
-<p align="center">by <a href="https://mangalayan.com">Mangalayan</a></p>
+<h1 align="center">
+  <img src="docs/img/icon-256.png" width="72" alt=""><br>
+  Clauduo
+</h1>
 
 <p align="center"><b>Multiple Claude Code accounts in VS Code. Every window, its own Claude.</b><br>
-Switch between work and personal Claude Code accounts without logging out, or run them side by side: one account per window, one shared conversation history.</p>
+by <a href="https://mangalayan.com">Mangalayan</a></p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo">VS Code Marketplace</a> ·
-  <a href="https://open-vsx.org/extension/mangalayan/clauduo">Open VSX</a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=Mangalayan.clauduo"><img src="https://img.shields.io/visual-studio-marketplace/v/Mangalayan.clauduo?label=VS%20Code%20Marketplace&color=D50C18" alt="Marketplace version"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=Mangalayan.clauduo"><img src="https://img.shields.io/visual-studio-marketplace/i/Mangalayan.clauduo?color=E54559" alt="Installs"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-CAD5E2" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-supported-2DD4BF" alt="Windows, macOS and Linux">
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=Mangalayan.clauduo"><b>Install from the Marketplace</b></a> ·
   <a href="https://nodenexus25.github.io/clauduo/">Website</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
-  <a href="https://nodenexus25.github.io/clauduo/multiple-claude-code-accounts.html">Multiple accounts guide</a>
+  <a href="https://github.com/nodenexus25/clauduo/releases">Download .vsix</a>
 </p>
+
+Switch between work and personal Claude Code accounts **without logging out**, or run them **side by side**: one account per VS Code window, one shared conversation history. Whichever account you use, it can resume every chat.
 
 ![Two VS Code windows using two Claude accounts at the same time](docs/img/screenshot-1-two-windows.png)
 
-- **One account per window.** Work in one window and Personal in another, both chatting at once. No more signing out and back in.
-- **No lost conversations.** Every account reads and writes the same history, so any chat can be resumed from any account.
-- **Hands off Claude.** It never edits Claude Code's settings and never reads a token. Uninstalling leaves your machine exactly as it was.
+## Why Clauduo
 
-Free and open source (MIT). No network access, no telemetry, no runtime dependencies, about 2,000 lines you can read. Works in VS Code, Cursor, VSCodium and Windsurf.
+- **One account per window.** Work in one window and Personal in another, both chatting at once. No more `/logout` and `/login`.
+- **No lost conversations.** Every account reads and writes the same history, so any chat can be resumed from any account.
+- **Hands off Claude.** It never edits Claude Code's settings and never reads a token. Uninstalling leaves your machine as it was.
+- **Small and private.** No network access, no telemetry, no runtime dependencies, about 2,000 lines you can read.
+
+Works in VS Code, and in Cursor, VSCodium and Windsurf with the `.vsix` from [Releases](https://github.com/nodenexus25/clauduo/releases).
 
 > **Unofficial.** Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
@@ -37,7 +49,7 @@ Clauduo fixes both. It gives **each VS Code window its own Claude Code account**
 
 ## Quick start
 
-1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-1.0.0.vsix` with a file from [Releases](https://github.com/nodenexus25/clauduo/releases).
+1. Search **Clauduo** in the Extensions view (`Ctrl+Shift+X`) and click **Install**, or run `code --install-extension clauduo-1.0.0.vsix` with a file from [Releases](https://github.com/nodenexus25/clauduo/releases).
 2. A welcome page opens. Click **Add account…** and pick a name, colour and icon.
 3. Choose **Use it in this window and sign in**. Claude Code shows its own sign-in screen.
 4. Open another window on your other account with **Open in New Window as…**. Both run side by side.
@@ -102,7 +114,7 @@ No. All accounts share `~/.claude/projects`, so every chat shows up in every acc
 Never. Claude Code keeps each account's login itself (on macOS, a separate Keychain entry per account). Clauduo only checks whether a login exists.
 
 **Does it work in Cursor, VSCodium or Windsurf?**
-Yes, from Open VSX, as long as the Claude Code extension is installed in the same editor.
+Yes. Install the `.vsix` from [Releases](https://github.com/nodenexus25/clauduo/releases) (Open VSX listing coming soon), as long as the Claude Code extension is installed in the same editor.
 
 ## Documentation
 
@@ -118,7 +130,16 @@ Yes, from Open VSX, as long as the Claude Code extension is installed in the sam
 
 - Switching restarts the extensions in that window, so a reply that is streaming at that moment is interrupted (Claude Code offers to continue it).
 - In remote windows (SSH, WSL, containers), accounts live on the remote machine, where Claude Code runs.
-- On Windows without Developer Mode, shared *files* such as `settings.json` can't be linked. Folders, including conversations, still are, and Doctor tells you which files aren't shared.
+- Tested on Windows 11: conversations, settings and prompt history are shared between accounts. On Windows without Developer Mode, shared *files* such as `settings.json` can't be linked. Folders, including conversations, still are, and Doctor tells you which files aren't shared.
+
+## About Mangalayan
+
+<a href="https://mangalayan.com"><img src="docs/img/mangalayan-logo.png" width="56" alt="Mangalayan" align="left"></a>
+
+Clauduo is made by **[Mangalayan](https://mangalayan.com)**, a design engineering studio building websites, apps and digital products. Inspired by flight, fueled by imagination.
+<br clear="left">
+
+Found a bug or have an idea? [Open an issue](https://github.com/nodenexus25/clauduo/issues).
 
 ## License
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- New README with a hero banner, badges and a Mangalayan section.
+- Links point to the public repo [nodenexus25/clauduo](https://github.com/nodenexus25/clauduo), so the Marketplace page shows its images.
+
 ## 1.0.0 — 2026-12-17
 
 - **Clauduo**: first version under the new name, by Mangalayan. Built on Claude Switchboard 0.3.1 by Hanif Mianjee (MIT).
