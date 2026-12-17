@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-github-username.github.io/clauduo/sitemap.xml
+Sitemap: https://mangalayan.github.io/clauduo/sitemap.xml

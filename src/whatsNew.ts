@@ -4,6 +4,15 @@
  * Plain text only (rendered escaped). Keep each item to one sentence.
  */
 export const WHATS_NEW: Record<string, { title: string; items: string[] }> = {
+  '1.0': {
+    title: 'Clauduo 1.0 by Mangalayan',
+    items: [
+      'Clauduo is now a Mangalayan product, with a new logo and look.',
+      'One Claude Code account per VS Code window, with one shared chat history.',
+      'Tested on Windows: shared chats, settings and prompt history link correctly.',
+      'Built on Claude Switchboard by Hanif Mianjee (MIT).',
+    ],
+  },
   '0.3': {
     title: 'Email in the status bar, a default account, and a richer sidebar',
     items: [

@@ -17,13 +17,13 @@
   "pricing": "Free",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-github-username/clauduo.git"
+    "url": "https://github.com/mangalayan/clauduo.git"
   },
-  "homepage": "https://your-github-username.github.io/clauduo/",
+  "homepage": "https://mangalayan.github.io/clauduo/",
   "bugs": {
-    "url": "https://github.com/your-github-username/clauduo/issues"
+    "url": "https://github.com/mangalayan/clauduo/issues"
   },
-  "qna": "https://github.com/your-github-username/clauduo/issues",
+  "qna": "https://github.com/mangalayan/clauduo/issues",
   "engines": {
     "vscode": "^1.90.0"
   },

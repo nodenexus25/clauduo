@@ -12,9 +12,9 @@ Switch between work and personal Claude Code accounts without logging out, or ru
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=mangalayan.clauduo">VS Code Marketplace</a> ·
   <a href="https://open-vsx.org/extension/mangalayan/clauduo">Open VSX</a> ·
-  <a href="https://your-github-username.github.io/clauduo/">Website</a> ·
+  <a href="https://mangalayan.github.io/clauduo/">Website</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
-  <a href="https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html">Multiple accounts guide</a>
+  <a href="https://mangalayan.github.io/clauduo/multiple-claude-code-accounts.html">Multiple accounts guide</a>
 </p>
 
 ![Two VS Code windows using two Claude accounts at the same time](docs/img/screenshot-1-two-windows.png)
@@ -37,7 +37,7 @@ Clauduo fixes both. It gives **each VS Code window its own Claude Code account**
 
 ## Quick start
 
-1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-0.3.1.vsix` with a file from [Releases](https://github.com/your-github-username/clauduo/releases).
+1. Install from the Marketplace or Open VSX, or run `code --install-extension clauduo-0.3.1.vsix` with a file from [Releases](https://github.com/mangalayan/clauduo/releases).
 2. A welcome page opens. Click **Add account…** and pick a name, colour and icon.
 3. Choose **Use it in this window and sign in**. Claude Code shows its own sign-in screen.
 4. Open another window on your other account with **Open in New Window as…**. Both run side by side.
@@ -93,7 +93,7 @@ Install Clauduo, add your second account and sign in once. Then use **Open in Ne
 Click the account in the status bar, or press `⌘⌥⇧C` / `Ctrl+Alt+Shift+C`, and pick another. Every account stays signed in; only that window's extensions restart for a second.
 
 **Why doesn't `CLAUDE_CONFIG_DIR` work with the Claude Code VS Code extension?**
-The panel inherits the VS Code window's environment, not your terminal's, and the `claudeCode.environmentVariables` setting applies to every window. Clauduo sets `CLAUDE_CONFIG_DIR` per window, before Claude Code starts. See [the guide](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html).
+The panel inherits the VS Code window's environment, not your terminal's, and the `claudeCode.environmentVariables` setting applies to every window. Clauduo sets `CLAUDE_CONFIG_DIR` per window, before Claude Code starts. See [the guide](https://mangalayan.github.io/clauduo/multiple-claude-code-accounts.html).
 
 **Will I lose my conversations when I switch?**
 No. All accounts share `~/.claude/projects`, so every chat shows up in every account and can be resumed from any of them.
@@ -110,7 +110,7 @@ Yes, from Open VSX, as long as the Claude Code extension is installed in the sam
 - [How it works](docs/HOW_IT_WORKS.md): design, files and the facts it relies on
 - [Troubleshooting](docs/TROUBLESHOOTING.md): Doctor messages and common questions
 - [Development](docs/DEVELOPMENT.md): build, test, contribute
-- [Multiple Claude Code accounts: the guide](https://your-github-username.github.io/clauduo/multiple-claude-code-accounts.html): CLI aliases vs separate users vs Clauduo
+- [Multiple Claude Code accounts: the guide](https://mangalayan.github.io/clauduo/multiple-claude-code-accounts.html): CLI aliases vs separate users vs Clauduo
 - [Publishing](PUBLISHING.md): versioning with bump2version, and Marketplace / Open VSX / GitHub releases
 - [Changelog](CHANGELOG.md)
 

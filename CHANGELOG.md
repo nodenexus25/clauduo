@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-12-17
 
 - **Clauduo**: first version under the new name, by Mangalayan. Built on Claude Switchboard 0.3.1 by Hanif Mianjee (MIT).
+- A Mangalayan product: new two-bubble logo, Mangalayan colours and "by Mangalayan" across the listing, site and welcome page.
 - New IDs: commands and settings are `clauduo.*`, and data lives in `~/.clauduo`, so Clauduo never clashes with Claude Switchboard.
 
 _Versions 0.3.1 and earlier below were released as Claude Switchboard by Hanif Mianjee._
