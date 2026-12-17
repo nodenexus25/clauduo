@@ -2,7 +2,7 @@
   "name": "clauduo",
   "displayName": "Clauduo: Multi-Account for Claude Code",
   "description": "Use multiple Claude Code accounts in VS Code at the same time. Switch between work and personal accounts without logging out: one account per window, one shared chat history. Unofficial, open source. By Mangalayan.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "Mangalayan",
   "author": {
     "name": "Mangalayan",

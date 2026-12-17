@@ -31,7 +31,7 @@ This guide covers everything you can do with Clauduo, in the order you will prob
 2. Install it:
 
    ```sh
-   code --install-extension clauduo-1.0.0.vsix
+   code --install-extension clauduo-1.0.1.vsix
    ```
 
 3. Reload any VS Code window that was already open, so Clauduo starts before Claude Code in it.
